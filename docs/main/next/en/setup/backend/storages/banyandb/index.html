@@ -33,7 +33,7 @@ The BanyanDB server compatibility relies on API versions. A BanyanDB server repo
   <meta itemprop="name" content="BanyanDB">
   <meta itemprop="description" content="BanyanDB BanyanDB is a dedicated storage implementation developed by the SkyWalking Team and the community. Activate BanyanDB as the storage by setting the storage provider to banyandb.
 The BanyanDB server compatibility relies on API versions. A BanyanDB server reports its API version, and several BanyanDB releases share one API version. This OAP release works with BanyanDB servers reporting API version 0.11, 0.12 or 0.13. The BanyanDB releases of each API version are listed in the API versions mapping.">
-  <meta itemprop="wordCount" content="4089">
+  <meta itemprop="wordCount" content="4091">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="BanyanDB">
   <meta name="twitter:description" content="BanyanDB BanyanDB is a dedicated storage implementation developed by the SkyWalking Team and the community. Activate BanyanDB as the storage by setting the storage provider to banyandb.
@@ -4304,7 +4304,7 @@ The BanyanDB server compatibility relies on API versions. A BanyanDB server repo
   })()
 </script>
 
-                  <div class="commit-id">Commit Id: e5e8ada</div>
+                  <div class="commit-id">Commit Id: ee10232</div>
                 
 
 
@@ -4429,6 +4429,7 @@ OAP does not start. It is not a <code>bydb.yml</code> setting, and the OAP logs 
 </span></span></span><span style="display:flex;"><span><span style="color:#fff">  </span><span style="color:#57606a"># The batch size for querying profile data.</span><span style="color:#fff">
 </span></span></span><span style="display:flex;"><span><span style="color:#fff">  </span><span style="color:#0550ae">profileDataQueryBatchSize</span><span style="color:#1f2328">:</span><span style="color:#fff"> </span>${SW_STORAGE_BANYANDB_QUERY_PROFILE_DATA_BATCH_SIZE:100}<span style="color:#fff">
 </span></span></span><span style="display:flex;"><span><span style="color:#fff">  </span><span style="color:#0550ae">asyncProfilerTaskQueryMaxSize</span><span style="color:#1f2328">:</span><span style="color:#fff"> </span>${SW_STORAGE_BANYANDB_ASYNC_PROFILER_TASK_QUERY_MAX_SIZE:200}<span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">  </span><span style="color:#0550ae">pprofTaskQueryMaxSize</span><span style="color:#1f2328">:</span><span style="color:#fff"> </span>${SW_STORAGE_BANYANDB_PPROF_TASK_QUERY_MAX_SIZE:200}<span style="color:#fff">
 </span></span></span><span style="display:flex;"><span><span style="color:#fff">  </span><span style="color:#0550ae">user</span><span style="color:#1f2328">:</span><span style="color:#fff"> </span>${SW_STORAGE_BANYANDB_USER:&#34;&#34;}<span style="color:#fff">
 </span></span></span><span style="display:flex;"><span><span style="color:#fff">  </span><span style="color:#0550ae">password</span><span style="color:#1f2328">:</span><span style="color:#fff"> </span>${SW_STORAGE_BANYANDB_PASSWORD:&#34;&#34;}<span style="color:#fff">
 </span></span></span><span style="display:flex;"><span><span style="color:#fff">  </span><span style="color:#57606a"># If the BanyanDB server is configured with TLS, configure the TLS cert file path and enable TLS connection.</span><span style="color:#fff">

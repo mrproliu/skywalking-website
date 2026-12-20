@@ -33,7 +33,7 @@ It is delivered to the agent in the form of a task, allowing for dynamic enablin
   <meta itemprop="name" content="Trace Profiling">
   <meta itemprop="description" content="Trace Profiling Trace Profiling is bound within the auto-instrument agent and corresponds to In-Process Profiling.
 It is delivered to the agent in the form of a task, allowing for dynamic enabling or disabling. Trace Profiling tasks can be created when an endpoint within a service experiences high latency. When the agent receives the task, it periodically samples the thread stack related to the endpoint when requested. Once the sampling is complete, the thread stack within the endpoint can be analyzed to determine the specific line of business code causing the performance issue.">
-  <meta itemprop="wordCount" content="953">
+  <meta itemprop="wordCount" content="980">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Trace Profiling">
   <meta name="twitter:description" content="Trace Profiling Trace Profiling is bound within the auto-instrument agent and corresponds to In-Process Profiling.
@@ -4304,7 +4304,7 @@ It is delivered to the agent in the form of a task, allowing for dynamic enablin
   })()
 </script>
 
-                  <div class="commit-id">Commit Id: e5e8ada</div>
+                  <div class="commit-id">Commit Id: ee10232</div>
                 
 
 
@@ -4393,6 +4393,8 @@ Once the sampling is complete, the thread stack within the endpoint can be analy
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#0550ae">receiver-profile</span><span style="color:#1f2328">:</span><span style="color:#fff">
 </span></span></span><span style="display:flex;"><span><span style="color:#fff">  </span><span style="color:#0550ae">selector</span><span style="color:#1f2328">:</span><span style="color:#fff"> </span>${SW_RECEIVER_PROFILE:default}<span style="color:#fff">
 </span></span></span><span style="display:flex;"><span><span style="color:#fff">  </span><span style="color:#0550ae">default</span><span style="color:#1f2328">:</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#57606a"># The maximum size, in bytes, of a Go profile received through goProfileReport, both as received and after gzip decompression. A larger profile is dropped.</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#0550ae">profileMaxSize</span><span style="color:#1f2328">:</span><span style="color:#fff"> </span>${SW_RECEIVER_PROFILE_MAX_SIZE:31457280}<span style="color:#fff">
 </span></span></span></code></pre></div><h2 id="trace-profiling-task-with-analysis">Trace Profiling Task with Analysis</h2>
 <p>To use the Trace Profiling feature, please follow these steps:</p>
 <ol>
