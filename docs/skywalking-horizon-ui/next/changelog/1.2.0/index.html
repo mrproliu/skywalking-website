@@ -31,7 +31,7 @@
 
   <meta itemprop="name" content="1.2.0">
   <meta itemprop="description" content="1.2.0 Layers Features The OAP node dashboard is split into four tabs, and charts the traffic between OAP nodes. The OAP layer’s node dashboard now groups its widgets under Receivers &amp; JVM, Persistence &amp; Storage, Aggregation &amp; Cluster and Query &amp; Alarms; it opens on Receivers &amp; JVM, and only the open tab’s widgets are read from OAP. Aggregation &amp; Cluster adds five widgets for OAP 11.2.0&#43;, which read no data against an older OAP: Cluster Size — the latest count, above its line; Cluster Remote Traffic / min — messages sent to peers, sent locally and received, with send errors, receive errors and messages for a worker the node does not have on a second axis; Cluster Remote Send Latency p99 (ms) — one line per peer, for the five slowest; Cluster Remote Streams — gRPC streams in flight, and the time spent waiting for a free stream slot; and Cluster Remote Send Queue (%) — one line per peer, for the five fullest. Every widget on the dashboard now shows whether or not it has data: the three alarm delivery widgets used to stay hidden until the node had delivered an alarm, and now read no data until then. Only BanyanDB Write Latency (ms) and Elasticsearch Write Latency (ms) still show just for the storage backend in use. An OAP that already stores this layer’s template and translations keeps the single grid. To adopt the tabs, open Dashboard setup → Layer dashboards → OAP, choose Reset to → Bundled and Check diff &amp; push. The translations stored for the old grid are then left over, and the Translations page makes a language that carries leftovers read-only: open the OAP layer there, choose Remove them → All languages, then Reset to → Bundled and Check diff &amp; push for each language. See SO11Y_OAP — Aggregation &amp; Cluster.">
-  <meta itemprop="wordCount" content="4727">
+  <meta itemprop="wordCount" content="4809">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="1.2.0">
   <meta name="twitter:description" content="1.2.0 Layers Features The OAP node dashboard is split into four tabs, and charts the traffic between OAP nodes. The OAP layer’s node dashboard now groups its widgets under Receivers &amp; JVM, Persistence &amp; Storage, Aggregation &amp; Cluster and Query &amp; Alarms; it opens on Receivers &amp; JVM, and only the open tab’s widgets are read from OAP. Aggregation &amp; Cluster adds five widgets for OAP 11.2.0&#43;, which read no data against an older OAP: Cluster Size — the latest count, above its line; Cluster Remote Traffic / min — messages sent to peers, sent locally and received, with send errors, receive errors and messages for a worker the node does not have on a second axis; Cluster Remote Send Latency p99 (ms) — one line per peer, for the five slowest; Cluster Remote Streams — gRPC streams in flight, and the time spent waiting for a free stream slot; and Cluster Remote Send Queue (%) — one line per peer, for the five fullest. Every widget on the dashboard now shows whether or not it has data: the three alarm delivery widgets used to stay hidden until the node had delivered an alarm, and now read no data until then. Only BanyanDB Write Latency (ms) and Elasticsearch Write Latency (ms) still show just for the storage backend in use. An OAP that already stores this layer’s template and translations keeps the single grid. To adopt the tabs, open Dashboard setup → Layer dashboards → OAP, choose Reset to → Bundled and Check diff &amp; push. The translations stored for the old grid are then left over, and the Translations page makes a language that carries leftovers read-only: open the OAP layer there, choose Remove them → All languages, then Reset to → Bundled and Check diff &amp; push for each language. See SO11Y_OAP — Aggregation &amp; Cluster.">
@@ -2707,7 +2707,7 @@
   })()
 </script>
 
-                  <div class="commit-id">Commit Id: b4e6a9b</div>
+                  <div class="commit-id">Commit Id: b9b47ae</div>
                 
 
 
@@ -2797,6 +2797,7 @@
 <p><strong>A layer names its log type, and the Tags field suggests that type&rsquo;s tags.</strong> SkyWalking 11.2 keeps the searchable tags of the logs received over OTLP in one list and those of every other log — SkyWalking agents, Envoy access logs sent through ALS and the rest — in another. A layer template&rsquo;s new <code>log.type</code> says which its logs are: <code>native</code>, the default when it is absent, or <code>otlp</code>. Against SkyWalking 11.2 the <strong>Tags</strong> field on the Logs tab suggests the keys and values of that list only, and on <strong>Log inspect</strong> those of the picked layer&rsquo;s type, or native when no layer is picked. Set it in <strong>Dashboard setup → Layer dashboards</strong>, on the layer&rsquo;s <strong>Logs</strong> tab. The bundled templates of <strong>OTLP Service</strong>, <strong>Agent Router</strong>, <strong>WeChat Mini Program</strong>, <strong>Alipay Mini Program</strong> and <strong>iOS</strong>, whose logs arrive over OTLP, set <code>otlp</code>. The tags of OTLP logs stored before the OAP upgrade stay in the other list until they expire. Against an earlier OAP the field reads its single list, as before, and a yellow note at the top of the Logs tab says its suggestions are the tags of every log. An OAP that already stores one of those five templates keeps it without the type, so its Tags field suggests native tags, which its OTLP logs do not carry; to adopt it, open <strong>Dashboard setup → Layer dashboards</strong> for the layer and choose <strong>Reset to → Bundled</strong>, or pick <strong>OTLP</strong> on its <strong>Logs</strong> tab, then <strong>Check diff &amp; push</strong>. See <a href="../../customization/layer-templates#log">Layer templates</a>.</p>
 <p><strong>The tag field says when something you typed did not make it into the query.</strong> On the native, Zipkin and TraceQL builder trace tabs, pressing Enter on text that is not <code>key=value</code> (or, on Zipkin, a bare annotation) leaves it in the field and covers the field with a red note saying so, where it used to be dropped or added without a value. Clicking <strong>Run query</strong> with a tag still in the field runs without it and covers the field with a note for five seconds: press Enter to add it. Typing, or clicking the note, takes it away.</p>
 <h3 id="fixes-1">Fixes</h3>
+<p><strong>Opening a native trace no longer reads it a second time on BanyanDB.</strong> On BanyanDB the trace list already brings every span, but clicking a row on the <strong>Traces</strong> tab or on <strong>Trace inspect</strong> still asked OAP for the same trace again and ignored the answer. The trace is now drawn from the list alone. On every other storage backend, and for a trace opened from a link, a log row or a dashboard, it is still read when you open it.</p>
 <p><strong>Tag suggestions stop loading once the browser tab is gone.</strong> On the Traces tab, Trace inspect, the Logs tab and Log inspect, closing or reloading the browser tab while the <strong>Tag</strong> or <strong>Tags</strong> field was still loading its suggestions left Horizon&rsquo;s requests to OAP for those keys and values running until they were answered; Horizon now cancels them. Horizon&rsquo;s own check of what OAP supports, which every page shares, still runs to the end, and a lookup OAP has already started may still finish there.</p>
 <p><strong>The tag fields on the Traces, Logs, Trace inspect and Log inspect pages leave input-method keys to the input method.</strong> Confirming a Chinese, Japanese or Korean candidate with Enter used to add the half-composed text as a tag, and the arrow keys moved through the tag suggestions instead of the candidates.</p>
 <p><strong>A tag value holding a comma keeps its suggestions on the Traces and Logs tabs.</strong> Typing <code>db.statement=SELECT a, b</code> used to switch the suggestions back to tag keys after the comma, as if a second tag had started; the field now completes the whole text as one tag. Trace inspect and Log inspect, whose field takes a comma-separated list, are unchanged.</p>
@@ -3000,6 +3001,24 @@
 
     </div>
     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
