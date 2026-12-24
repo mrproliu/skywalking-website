@@ -33,7 +33,7 @@ Memory and size limits. OAP holds a complete result several times over: as the s
   <meta itemprop="name" content="SWIP-18 Streaming Query API for Traces, Logs and On-Demand Pod Logs">
   <meta itemprop="description" content="SWIP-18 Streaming Query API for Traces, Logs and On-Demand Pod Logs Motivation Every native query answers with one document. The storage collects the whole result, OAP holds it, converts it and serializes it, and the client sees the first row only after the last one was read. That has three costs:
 Memory and size limits. OAP holds a complete result several times over: as the storage response, as query types and as JSON. A result past 50 MiB, the largest message the BanyanDB client accepts, fails instead of being returned. Wasted work. A user who closes the page or changes a condition leaves the storage and OAP finishing a result that nobody reads. Polling where data is live. On-demand Pod logs are a live source, but the UI has to poll them. Each poll makes OAP read the container’s log for the whole window into one string, sort it, and keep the oldest 10,000 matching lines. BanyanDB 0.13 adds StreamQuery, a server-streaming query that returns rows as they are merged, holds its scans back for a slow reader and stops them when the reader leaves. It is implemented for the trace model (apache/skywalking#14296) and planned for the stream model, which holds the logs (apache/skywalking#14297). The Kubernetes API follows a container’s log over one open response. OAP has no query API that can pass either of them on.">
-  <meta itemprop="wordCount" content="3282">
+  <meta itemprop="wordCount" content="3370">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="SWIP-18 Streaming Query API for Traces, Logs and On-Demand Pod Logs">
   <meta name="twitter:description" content="SWIP-18 Streaming Query API for Traces, Logs and On-Demand Pod Logs Motivation Every native query answers with one document. The storage collects the whole result, OAP holds it, converts it and serializes it, and the client sees the first row only after the last one was read. That has three costs:
@@ -3354,6 +3354,14 @@ Memory and size limits. OAP holds a complete result several times over: as the s
 
     <li>
         
+            <a href="/docs/main/next/en/api/streaming-query">Streaming Query API</a>
+        
+    </li>
+
+    
+
+    <li>
+        
             <a href="/docs/main/next/en/api/promql-service">PromQL APIs</a>
         
     </li>
@@ -4304,7 +4312,7 @@ Memory and size limits. OAP holds a complete result several times over: as the s
   })()
 </script>
 
-                  <div class="commit-id">Commit Id: 0ac9e49</div>
+                  <div class="commit-id">Commit Id: 22961b6</div>
                 
 
 
@@ -4413,8 +4421,8 @@ stay, and remain the right choice for a small page.</p>
 │ UI     │────────────────►│ query-stream module                  │
 │ CLI    │                 │  one route per source                │
 │ script │ NDJSON lines    │   traces ──► TraceQueryService ──────┼─► BanyanDB
-│        │◄────────────────│   otlp-traces ► OTLP trace query ────┼─► BanyanDB, Elasticsearch, JDBC
-└────────┘ HTTP/1.1 or     │   logs ────► LogQueryService ────────┼─► BanyanDB, Elasticsearch, JDBC
+│        │◄────────────────│   otlp-traces ► OTLP trace query ────┼─► BanyanDB
+└────────┘ HTTP/1.1 or     │   logs ────► LogQueryService ────────┼─► BanyanDB
            HTTP/2          │   pod-logs ► Kubernetes client ──────┼─► Kubernetes API, log follow
                            │                                      │
                            │  shared: events, flow control,       │
@@ -4488,7 +4496,7 @@ word.</li>
 <h3 id="response">Response</h3>
 <p><code>200 OK</code> with <code>Content-Type: application/x-ndjson</code>. Each line is one JSON object with exactly one member, whose name is
 the type of the event:</p>
-<pre tabindex="0"><code>{&#34;header&#34;:{&#34;source&#34;:&#34;traces&#34;,&#34;incremental&#34;:true,&#34;limit&#34;:1000,&#34;idsMayRepeat&#34;:false,&#34;retrievedTimeRange&#34;:{&#34;startTime&#34;:1798012800000,&#34;endTime&#34;:1798013760000}}}
+<pre tabindex="0"><code>{&#34;header&#34;:{&#34;source&#34;:&#34;traces&#34;,&#34;incremental&#34;:true,&#34;limit&#34;:1000,&#34;idsMayRepeat&#34;:false,&#34;retrievedTimeRange&#34;:{&#34;startTime&#34;:1798012800000,&#34;endTime&#34;:1798013760000},&#34;progressIntervalMs&#34;:10000}}
 {&#34;trace&#34;:{&#34;traceId&#34;:&#34;a1b2&#34;,&#34;spans&#34;:[{&#34;traceId&#34;:&#34;a1b2&#34;,&#34;segmentId&#34;:&#34;…&#34;,&#34;spanId&#34;:0,&#34;…&#34;:&#34;…&#34;}]}}
 {&#34;trace&#34;:{&#34;traceId&#34;:&#34;c3d4&#34;,&#34;spans&#34;:[{&#34;traceId&#34;:&#34;c3d4&#34;,&#34;segmentId&#34;:&#34;…&#34;,&#34;spanId&#34;:0,&#34;…&#34;:&#34;…&#34;}]}}
 {&#34;progress&#34;:{&#34;rows&#34;:2}}
@@ -4505,7 +4513,7 @@ the type of the event:</p>
       <tr>
           <td><code>header</code></td>
           <td>once, first</td>
-          <td><code>source</code>; <code>incremental</code>, see <a href="#sources-that-cannot-stream">Sources that cannot stream</a>; <code>limit</code>, the most rows the stream returns, absent when there is no limit; <code>idsMayRepeat</code>, see <a href="#rows">Rows</a>; <code>retrievedTimeRange</code>, in milliseconds, absent when the source has none</td>
+          <td><code>source</code>; <code>incremental</code>, whether the source streams, see <a href="#sources-that-cannot-stream">Sources that cannot stream</a>; <code>limit</code>, the most rows the stream returns, absent when there is no limit; <code>idsMayRepeat</code>, see <a href="#rows">Rows</a>; <code>retrievedTimeRange</code>, in milliseconds, absent when the source has none; <code>progressIntervalMs</code>, how often a <code>progress</code> line comes while there are no rows</td>
       </tr>
       <tr>
           <td><code>trace</code>, <code>otlpTrace</code>, <code>log</code></td>
@@ -4514,7 +4522,7 @@ the type of the event:</p>
       </tr>
       <tr>
           <td><code>progress</code></td>
-          <td>after the header, when no line was sent for a while</td>
+          <td>after the header, when no row came for <code>progressIntervalMs</code></td>
           <td><code>rows</code>, the rows sent so far</td>
       </tr>
       <tr>
@@ -4544,7 +4552,7 @@ the type of the event:</p>
       </tr>
       <tr>
           <td><code>LIMIT_REACHED</code></td>
-          <td>The query returned <code>limit</code> rows, so the next page may have more.</td>
+          <td>The query returned <code>limit</code> rows, and there are more.</td>
       </tr>
       <tr>
           <td><code>SOURCE_ENDED</code></td>
@@ -4558,14 +4566,16 @@ the type of the event:</p>
 </table>
 <p><strong>A result is complete only when its trailer arrived.</strong> A stream that ends with an <code>error</code> line, or with neither, delivered
 a part of the result, and a client must not present it as the whole. A client that reads page by page asks for the next one
-when <code>completion</code> is <code>LIMIT_REACHED</code>.</p>
+when <code>completion</code> is <code>LIMIT_REACHED</code>. There always is one then, because OAP reads one row more than <code>limit</code> and does not send it.
+A full page that is also the last one ends with <code>EXHAUSTED</code>.</p>
 <p>A client ignores an event, or a member of an event, that it does not know. This is how the contract grows: a new kind of
 row or a new header member does not break it.</p>
 <h3 id="rows">Rows</h3>
 <ul>
 <li>A <code>trace</code> row has <code>traceId</code> and <code>spans</code>, whose elements are the GraphQL <code>Span</code> type, sorted as <code>queryTraces</code> returns them.
 A trace is never split over two lines.</li>
-<li>An <code>otlpTrace</code> row is one element of <code>traces</code> in the answer of the TraceQL search, see <a href="#otlp-traces">OTLP traces</a>.</li>
+<li>An <code>otlpTrace</code> row is one element of <code>traces</code> in the answer of the TraceQL search, and says whether the root span is in it,
+see <a href="#otlp-traces">OTLP traces</a>.</li>
 <li>A <code>log</code> row is the GraphQL <code>Log</code> type. <code>timestamp</code> is in milliseconds for both log sources. (The GraphQL
 <code>ondemandPodLogs</code> returns seconds.)</li>
 <li>Rows come in the order the condition asks for, and in time order for Pod logs.</li>
@@ -4589,7 +4599,7 @@ per trace, between a header and a trailer.</p>
 </span></span><span style="display:flex;"><span>  <span style="color:#0550ae">&#34;retrievedTimeRange&#34;</span><span style="color:#1f2328">:{</span><span style="color:#0550ae">&#34;startTime&#34;</span><span style="color:#1f2328">:</span><span style="color:#0550ae">1798012800000</span><span style="color:#1f2328">,</span><span style="color:#0550ae">&#34;endTime&#34;</span><span style="color:#1f2328">:</span><span style="color:#0550ae">1798013760000</span><span style="color:#1f2328">}</span>
 </span></span><span style="display:flex;"><span><span style="color:#1f2328">}}}</span>
 </span></span></code></pre></div><p><code>POST /query/stream/traces</code> answers with lines:</p>
-<pre tabindex="0"><code>{&#34;header&#34;:{&#34;source&#34;:&#34;traces&#34;,&#34;incremental&#34;:true,&#34;limit&#34;:1000,&#34;idsMayRepeat&#34;:false,&#34;retrievedTimeRange&#34;:{&#34;startTime&#34;:1798012800000,&#34;endTime&#34;:1798013760000}}}
+<pre tabindex="0"><code>{&#34;header&#34;:{&#34;source&#34;:&#34;traces&#34;,&#34;incremental&#34;:true,&#34;limit&#34;:1000,&#34;idsMayRepeat&#34;:false,&#34;retrievedTimeRange&#34;:{&#34;startTime&#34;:1798012800000,&#34;endTime&#34;:1798013760000},&#34;progressIntervalMs&#34;:10000}}
 {&#34;trace&#34;:{&#34;traceId&#34;:&#34;a1b2&#34;,&#34;spans&#34;:[{&#34;traceId&#34;:&#34;a1b2&#34;,&#34;segmentId&#34;:&#34;…&#34;,&#34;spanId&#34;:0,&#34;…&#34;:&#34;…&#34;}]}}
 {&#34;trace&#34;:{&#34;traceId&#34;:&#34;c3d4&#34;,&#34;spans&#34;:[{&#34;traceId&#34;:&#34;c3d4&#34;,&#34;segmentId&#34;:&#34;…&#34;,&#34;spanId&#34;:0,&#34;…&#34;:&#34;…&#34;}]}}
 {&#34;trailer&#34;:{&#34;rows&#34;:2,&#34;completion&#34;:&#34;EXHAUSTED&#34;}}
@@ -4653,9 +4663,9 @@ per trace, between a header and a trailer.</p>
 </span></span><span style="display:flex;"><span>   <span style="color:#0550ae">&#34;serviceStats&#34;</span><span style="color:#1f2328">:{</span><span style="color:#0550ae">&#34;frontend&#34;</span><span style="color:#1f2328">:{</span><span style="color:#0550ae">&#34;spanCount&#34;</span><span style="color:#1f2328">:</span><span style="color:#0550ae">3</span><span style="color:#1f2328">,</span><span style="color:#0550ae">&#34;errorCount&#34;</span><span style="color:#1f2328">:</span><span style="color:#0550ae">0</span><span style="color:#1f2328">},</span><span style="color:#0550ae">&#34;cart&#34;</span><span style="color:#1f2328">:{</span><span style="color:#0550ae">&#34;spanCount&#34;</span><span style="color:#1f2328">:</span><span style="color:#0550ae">1</span><span style="color:#1f2328">,</span><span style="color:#0550ae">&#34;errorCount&#34;</span><span style="color:#1f2328">:</span><span style="color:#0550ae">0</span><span style="color:#1f2328">}}},</span>
 </span></span><span style="display:flex;"><span>  <span style="color:#1f2328">{</span><span style="color:#0550ae">&#34;traceID&#34;</span><span style="color:#1f2328">:</span><span style="color:#0a3069">&#34;9c1d…&#34;</span><span style="color:#1f2328">,</span><span style="color:#0550ae">&#34;…&#34;</span><span style="color:#1f2328">:</span><span style="color:#0a3069">&#34;…&#34;</span><span style="color:#1f2328">}</span>
 </span></span><span style="display:flex;"><span><span style="color:#1f2328">]}</span>
-</span></span></code></pre></div><p><code>POST /query/stream/otlp-traces</code> answers with lines, and each element of <code>traces</code> is one of them:</p>
-<pre tabindex="0"><code>{&#34;header&#34;:{&#34;source&#34;:&#34;otlp-traces&#34;,&#34;incremental&#34;:true,&#34;limit&#34;:1000,&#34;idsMayRepeat&#34;:false,&#34;retrievedTimeRange&#34;:{&#34;startTime&#34;:1798012800000,&#34;endTime&#34;:1798013760000}}}
-{&#34;otlpTrace&#34;:{&#34;traceID&#34;:&#34;5b8a…&#34;,&#34;rootServiceName&#34;:&#34;frontend&#34;,&#34;rootTraceName&#34;:&#34;GET /cart&#34;,&#34;startTimeUnixNano&#34;:&#34;1798012805000000000&#34;,&#34;durationMs&#34;:120,&#34;spanSets&#34;:[{&#34;matched&#34;:2,&#34;spans&#34;:[…]}],&#34;serviceStats&#34;:{&#34;frontend&#34;:{&#34;spanCount&#34;:3,&#34;errorCount&#34;:0},&#34;cart&#34;:{&#34;spanCount&#34;:1,&#34;errorCount&#34;:0}}}}
+</span></span></code></pre></div><p><code>POST /query/stream/otlp-traces</code> answers with lines, and each element of <code>traces</code> is one of them, with <code>rootFound</code> added:</p>
+<pre tabindex="0"><code>{&#34;header&#34;:{&#34;source&#34;:&#34;otlp-traces&#34;,&#34;incremental&#34;:true,&#34;limit&#34;:1000,&#34;idsMayRepeat&#34;:false,&#34;retrievedTimeRange&#34;:{&#34;startTime&#34;:1798012800000,&#34;endTime&#34;:1798013760000},&#34;progressIntervalMs&#34;:10000}}
+{&#34;otlpTrace&#34;:{&#34;traceID&#34;:&#34;5b8a…&#34;,&#34;rootFound&#34;:true,&#34;rootServiceName&#34;:&#34;frontend&#34;,&#34;rootTraceName&#34;:&#34;GET /cart&#34;,&#34;startTimeUnixNano&#34;:&#34;1798012805000000000&#34;,&#34;durationMs&#34;:120,&#34;spanSets&#34;:[{&#34;matched&#34;:2,&#34;spans&#34;:[…]}],&#34;serviceStats&#34;:{&#34;frontend&#34;:{&#34;spanCount&#34;:3,&#34;errorCount&#34;:0},&#34;cart&#34;:{&#34;spanCount&#34;:1,&#34;errorCount&#34;:0}}}}
 {&#34;otlpTrace&#34;:{&#34;traceID&#34;:&#34;9c1d…&#34;,&#34;…&#34;:&#34;…&#34;}}
 {&#34;trailer&#34;:{&#34;rows&#34;:2,&#34;completion&#34;:&#34;EXHAUSTED&#34;}}
 </code></pre><table>
@@ -4685,7 +4695,7 @@ per trace, between a header and a trailer.</p>
       <tr>
           <td>A trace</td>
           <td><code>traceID</code>, <code>rootServiceName</code>, <code>rootTraceName</code>, <code>startTimeUnixNano</code>, <code>durationMs</code>, <code>spanSets</code>, <code>serviceStats</code></td>
-          <td>the same</td>
+          <td>the same, and <code>rootFound</code></td>
       </tr>
       <tr>
           <td>An attribute whose type differs between spans</td>
@@ -4755,8 +4765,8 @@ and HTTP/2 as data frames. There is no <code>Content-Length</code>. <code>applic
 by line as the lines arrive, and does not wait for the end of the body. There is no protocol-specific code or configuration.</p>
 <p>A proxy between the client and OAP must not buffer the response. OAP sends <code>X-Accel-Buffering: no</code>, which turns off the buffer
 of nginx, and <code>Cache-Control: no-store</code>. The proxy&rsquo;s read timeout must be longer than the <code>timeout</code> of the
-stream, because nothing is sent before the header, nor while OAP waits for a source that cannot stream. For a stream that
-follows, it must be longer than the wait for the header, and than the progress interval.</p>
+stream, because nothing is sent before the header. For a stream that follows, it must be longer than the wait for the header,
+and than the progress interval.</p>
 <h3 id="flow-control-and-cancellation">Flow control and cancellation</h3>
 <p>OAP pulls. It asks the source for more rows only after the client has taken the ones before, except for the last write, so a
 slow client holds back the source: gRPC flow control stops the BanyanDB scans, and TCP flow control stops the Kubernetes API.
@@ -4764,8 +4774,6 @@ OAP holds one or two messages of the source and never the result. A message of B
 or one trace when that is larger.</p>
 <p>A client that disconnects cancels the source at once, also while OAP is waiting for its next row. The same happens when the
 stream ends for any other reason.</p>
-<p>Both hold for a source that streams. <a href="#sources-that-cannot-stream">Sources that cannot stream</a> says what is left of them for
-the others.</p>
 <h3 id="limits">Limits</h3>
 <table>
   <thead>
@@ -4779,7 +4787,7 @@ the others.</p>
       <tr>
           <td><code>maxConcurrentStreams</code></td>
           <td>50</td>
-          <td>Streams served at once, all sources together. On a JDK before 25 each one occupies a thread of the pool that the GraphQL queries use too, 200 threads at most, so streams must not be able to take them all.</td>
+          <td>Streams served at once that do not follow, all sources together. On a JDK before 25 each stream, also one that follows, occupies a thread of the pool that the GraphQL queries use too, 200 threads at most, so streams must not be able to take them all.</td>
       </tr>
       <tr>
           <td><code>timeout</code></td>
@@ -4789,7 +4797,12 @@ the others.</p>
       <tr>
           <td><code>progressInterval</code></td>
           <td>10 seconds</td>
-          <td>How often a stream without rows to send sends a <code>progress</code> line, once its header was sent. BanyanDB may take a longer interval than it is asked for. A source that cannot stream does not keep an interval.</td>
+          <td>How often a stream without rows to send sends a <code>progress</code> line, once its header was sent. BanyanDB may take a longer interval than it is asked for, and the header has the one it takes.</td>
+      </tr>
+      <tr>
+          <td><code>maxFollowStreams</code></td>
+          <td>50</td>
+          <td>Streams that follow served at once. They have a limit of their own because they stay open for as long as a user watches them, and would otherwise keep the other queries out.</td>
       </tr>
       <tr>
           <td><code>maxFollowTime</code></td>
@@ -4799,89 +4812,50 @@ the others.</p>
   </tbody>
 </table>
 <h3 id="sources-that-cannot-stream">Sources that cannot stream</h3>
-<p>Every route streams to the client. Only BanyanDB also streams to OAP, so only there does a query of a storage run end to end
-without a result waiting in between. Elasticsearch, OpenSearch and JDBC cannot stream. Where they have the query of a route,
-OAP waits for the ordinary, blocking query, then sends its rows in the same events, with <code>incremental</code> set to <code>false</code> in the
-header. The client needs one implementation for both.</p>
+<p>Of the storages only BanyanDB can stream. Elasticsearch, OpenSearch and JDBC cannot, and a route that reads from a storage answers
+501 there. OAP does not collect the result of the ordinary query first and then send it as a stream: that would keep the cost
+that this proposal removes, and the client gains nothing over the API that exists.</p>
 <table>
   <thead>
       <tr>
           <th>Route</th>
-          <th>Incremental</th>
-          <th>Not incremental</th>
-          <th>Not supported, 501</th>
+          <th>Streams from</th>
+          <th>501 on</th>
+          <th>The client uses instead</th>
       </tr>
   </thead>
   <tbody>
       <tr>
           <td><code>traces</code></td>
           <td>BanyanDB with trace <code>StreamQuery</code></td>
-          <td>-</td>
           <td>BanyanDB without it, Elasticsearch, OpenSearch, JDBC</td>
+          <td><code>queryTraces</code> when <code>hasQueryTracesV2Support</code> is <code>true</code>, otherwise <code>queryBasicTraces</code> with <code>queryTrace</code></td>
       </tr>
       <tr>
           <td><code>otlp-traces</code></td>
           <td>BanyanDB with trace <code>StreamQuery</code></td>
-          <td>Elasticsearch, OpenSearch, JDBC</td>
-          <td>BanyanDB without it</td>
+          <td>BanyanDB without it, Elasticsearch, OpenSearch, JDBC</td>
+          <td>the TraceQL search</td>
       </tr>
       <tr>
           <td><code>logs</code></td>
           <td>BanyanDB with stream-model <code>StreamQuery</code></td>
-          <td>Elasticsearch, OpenSearch, JDBC</td>
-          <td>BanyanDB without it</td>
+          <td>BanyanDB without it, Elasticsearch, OpenSearch, JDBC</td>
+          <td><code>queryLogs</code></td>
       </tr>
       <tr>
           <td><code>pod-logs</code></td>
-          <td>always, from Kubernetes</td>
+          <td>Kubernetes, with any storage</td>
           <td>-</td>
           <td>-</td>
       </tr>
   </tbody>
 </table>
-<p>What a client and OAP notice of it:</p>
-<table>
-  <thead>
-      <tr>
-          <th></th>
-          <th>Incremental</th>
-          <th>Not incremental</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>The first row is sent</td>
-          <td>as soon as the source has it</td>
-          <td>after the whole query</td>
-      </tr>
-      <tr>
-          <td>OAP holds</td>
-          <td>the rows in flight</td>
-          <td>the whole result</td>
-      </tr>
-      <tr>
-          <td>A slow client</td>
-          <td>holds the source back</td>
-          <td>has no effect on the query</td>
-      </tr>
-      <tr>
-          <td>A client that disconnects</td>
-          <td>stops the query</td>
-          <td>leaves the query to run to its end, as a GraphQL query does</td>
-      </tr>
-  </tbody>
-</table>
-<p>Elasticsearch, OpenSearch and JDBC store segments and have no <code>queryTraces</code>. A page there can only count segments, so the
-segments of one trace can be on several pages, and a page can have fewer traces than it asks for. The <code>traces</code> route does not
-imitate the query with that. It answers 501, as <code>queryTraces</code> fails there. <code>queryBasicTraces</code> with <code>queryTrace</code> stay the way to
-read traces from these storages. <code>otlp-traces</code> does not have this limit: there, these storages already group the matching spans
-by trace before they apply the limit.</p>
+<p>So <code>incremental</code> is <code>true</code> in every header today. It is in the contract for a source that is added later and has to collect its
+result before the header.</p>
 <p>On BanyanDB the routes only use <code>StreamQuery</code>. The one for traces needs API version 0.12, which the releases since 0.13 have.
-The API version is not the release: 0.12.0 is a release of API version 0.11. On an older BanyanDB the routes answer 501, and the
-APIs that exist stay the way to query it: <code>queryTraces</code> for traces, TraceQL for OTLP traces, and <code>queryLogs</code> for logs.</p>
-<p>A client that gets 501 from <code>traces</code> asks <code>hasQueryTracesV2Support</code>, as it does today: <code>true</code> means <code>queryTraces</code>, <code>false</code> means
-<code>queryBasicTraces</code> with <code>queryTrace</code>.</p>
-<p>The ordinary query of a storage that cannot stream keeps the limits it has in the API that exists.</p>
+The API version is not the release: 0.12.0 is a release of API version 0.11. The version does not tell whether <code>StreamQuery</code> has
+logs, because traces came first. BanyanDB refuses the call then, and the route answers 501.</p>
 <h3 id="otlp-traces">OTLP traces</h3>
 <p>Natively stored OpenTelemetry spans are a model of their own. GraphQL does not have them. OAP searches them with TraceQL, in the
 Tempo API under <code>/otlp</code>, and that API does not stream. The route streams the same search:</p>
@@ -4897,12 +4871,22 @@ Tempo API under <code>/otlp</code>, and that API does not stream. The route stre
 </span></span></code></pre></div><ul>
 <li><code>query</code> is what <code>q</code> of <code>GET /otlp/api/search</code> accepts, with the same meaning, and <code>queryDuration</code> and <code>limit</code> are required. Without <code>query</code>
 every trace of the time range matches.</li>
-<li>An <code>otlpTrace</code> row is the same object as in the search, so a client uses one mapping for both. The
+<li>An <code>otlpTrace</code> row is the same object as in the search, with <code>rootFound</code> added, so a client uses one mapping for both. The
 <a href="#otlp-traces-the-traceql-search-and-the-stream">comparison</a> shows them side by side. It is made from the compact copy of each
 span, not from the whole span, and <code>GET /otlp/api/v2/traces/{traceId}</code> stays the way to read a whole trace.</li>
-<li>An attribute always keeps its own type. The search renders an attribute as text when the spans of one answer differ in it,
-because Grafana needs one type per column. A stream cannot know the types of the rows that follow.</li>
-<li>There is no page number, because TraceQL has none. <code>LIMIT_REACHED</code> means that more traces may match.</li>
+<li>A number or a boolean keeps its own type. The search renders it as text when the spans of one answer differ in it,
+because Grafana needs one type per column. A stream cannot know the types of the rows that follow. For the same reason
+a span does not get an attribute with an empty value because another span has that attribute, as it does in the search.</li>
+<li><code>rootFound</code> tells whether the root span is among the spans that <code>serviceStats</code> counts, listed or not. It
+can be missing because it was not reported, or, when <code>idsMayRepeat</code> is <code>true</code>, because it is in the other row of the trace.
+<code>rootServiceName</code> and <code>rootTraceName</code> are then those of the first span in the row. A client that joins the rows of a trace
+takes both names from the row with <code>rootFound</code>.</li>
+<li><code>serviceStats</code> is in every row. It has the <code>spanCount</code> and the <code>errorCount</code> of each service, over all spans of the trace in the
+row and not only those that match, so a client can add up two rows of a trace. A span with the status <code>ERROR</code> counts as an error.</li>
+<li>There is no page number, because TraceQL has none.</li>
+<li>The search leaves a trace out when the storage found it but no single span in it matches the whole expression. The stream
+leaves it out too, but it counts toward <code>limit</code>. <code>LIMIT_REACHED</code> therefore means that the storage has more traces for the
+condition, and not that the search would list one of them.</li>
 </ul>
 <h3 id="on-demand-pod-logs">On-demand Pod logs</h3>
 <p>The route keeps the rules of the GraphQL <code>ondemandPodLogs</code>: it is off unless <code>SW_ENABLE_ON_DEMAND_POD_LOG</code> is set, finds
@@ -4957,7 +4941,8 @@ client uses the APIs that exist when a route answers 501, see <a href="#sources-
 </span></span></span><span style="display:flex;"><span><span style="color:#0a3069">    &#34;traceState&#34;: &#34;ALL&#34;, &#34;queryOrder&#34;: &#34;BY_START_TIME&#34;, &#34;paging&#34;: {&#34;pageNum&#34;: 1, &#34;pageSize&#34;: 1000}
 </span></span></span><span style="display:flex;"><span><span style="color:#0a3069">  }
 </span></span></span><span style="display:flex;"><span><span style="color:#0a3069">}&#39;</span>
-</span></span></code></pre></div><p>Delivery is in steps, each usable on its own: the module with the traces route, then Pod logs, then logs, then the UI.</p>
+</span></span></code></pre></div><p>Delivery is in steps, each usable on its own: the module with the traces route, then Pod logs, then OTLP traces, then logs, then
+the UI.</p>
 
 </div>
 
@@ -5133,6 +5118,12 @@ client uses the APIs that exist when a route answers 501, see <a href="#sources-
 
     </div>
     
+
+
+
+
+
+
 
 
 

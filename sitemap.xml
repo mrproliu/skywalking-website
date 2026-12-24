@@ -16931,6 +16931,10 @@
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url><url>
+    <loc>https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.13.0/rca/fodc-metrics/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url><url>
     <loc>https://skywalking.apache.org/docs/skywalking-java/latest/en/setup/service-agent/java-agent/application-toolkit-trace-read-context/</loc>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
@@ -19635,6 +19639,10 @@
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url><url>
+    <loc>https://skywalking.apache.org/docs/main/next/en/api/streaming-query/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url><url>
     <loc>https://skywalking.apache.org/docs/skywalking-swck/latest/en/concepts-and-designs/proposal/</loc>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
@@ -20777,6 +20785,10 @@
     <priority>0.5</priority>
   </url><url>
     <loc>https://skywalking.apache.org/docs/skywalking-java/v9.8.0/en/setup/service-agent/java-agent/token-auth/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url><url>
+    <loc>https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.13.0/streaming-api/bucket-top/</loc>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url><url>
