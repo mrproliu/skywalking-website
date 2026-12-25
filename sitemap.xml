@@ -4679,6 +4679,10 @@
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url><url>
+    <loc>https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.13.0/streaming-api/trace-span-benchmark/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url><url>
     <loc>https://skywalking.apache.org/docs/skywalking-horizon-ui/latest/dashboards/envoy_ai_gateway/</loc>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
@@ -6075,6 +6079,10 @@
     <priority>0.5</priority>
   </url><url>
     <loc>https://skywalking.apache.org/docs/main/v11.1.0/en/guides/benchmark/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url><url>
+    <loc>https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.13.0/streaming-api/berserk-span-streaming-research/</loc>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url><url>
@@ -13552,11 +13560,19 @@
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url><url>
+    <loc>https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.13.0/measure-ql-functions/readme/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url><url>
     <loc>https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.12.0/measure-ql-gaps/readme/</loc>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url><url>
     <loc>https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.12.0/measure-scan-path-v2/readme/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url><url>
+    <loc>https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.13.0/streaming-api/measure-benchmark/</loc>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url><url>
@@ -19358,6 +19374,10 @@
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url><url>
+    <loc>https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.13.0/streaming-api/trace-span-streaming/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url><url>
     <loc>https://skywalking.apache.org/docs/skywalking-java/latest/en/setup/service-agent/java-agent/agent-optional-plugins/spring-annotation-plugin/</loc>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
@@ -21606,6 +21626,10 @@
     <priority>0.5</priority>
   </url><url>
     <loc>https://skywalking.apache.org/docs/skywalking-helm/v5.0.0/expose/ui-service-and-ingress/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url><url>
+    <loc>https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.13.0/streaming-api/benchmarks/measure-2026-12-24/report/</loc>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url><url>

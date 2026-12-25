@@ -24,20 +24,17 @@
 <title>Streaming API： progressive queries and acknowledged write streams | Apache SkyWalking</title><meta property="og:url" content="https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.13.0/streaming-api/readme/">
   <meta property="og:site_name" content="Apache SkyWalking">
   <meta property="og:title" content="Streaming API： progressive queries and acknowledged write streams">
-  <meta property="og:description" content="Streaming API: progressive queries and acknowledged write streams Status: partially implemented on main for 0.13.0. Native trace StreamQuery, BydbQL trace streaming and bydbctl query --stream are merged. Public measure and stream-model StreamQuery remain pending. Decisions recorded in §13 on 2026-10-14 and 2026-10-15; implementation status checked on 2026-12-23.
-Public streaming capability Status on main Shared streaming messages, handler infrastructure and native trace RPC/gateway Implemented in #1547. BydbQL dispatcher and trace streaming Implemented in #1548. bydbctl query --stream, YAML and NDJSON output Implemented for trace in #1549. Native and BydbQL streaming for measure and the stream data model Pending; their BydbQL streaming statements currently return UNIMPLEMENTED. Stream-model timestamp-window deduplication Design only; not activated by the trace implementation. For current usage, see the client guide and bydbctl guide. The public query contract distinguishes the model semantics; the trace benchmark report records measured results and the revised memory gates. Merged on main does not imply a published release.">
+  <meta property="og:description" content="Streaming API: progressive queries and acknowledged write streams Trace design revision (2026-12-25): Span-level trace streaming replaces the unreleased whole-trace StreamQuery contract with one pipeline from index selection through all-span retrieval to the client. Traces can interleave; explicit per-trace completion and payload fragments handle slow reads and large prompts. Successful gRPC termination completes the query. The test and benchmark plan specifies deterministic stall, fairness, pagination and bounded-memory scenarios. These are proposed changes; the implementation status and historical decisions below are not claims that this replacement has shipped. The new design takes precedence over their trace-specific whole-entry and equal-key-run rules.">
   <meta property="og:locale" content="en">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
 
   <meta itemprop="name" content="Streaming API： progressive queries and acknowledged write streams">
-  <meta itemprop="description" content="Streaming API: progressive queries and acknowledged write streams Status: partially implemented on main for 0.13.0. Native trace StreamQuery, BydbQL trace streaming and bydbctl query --stream are merged. Public measure and stream-model StreamQuery remain pending. Decisions recorded in §13 on 2026-10-14 and 2026-10-15; implementation status checked on 2026-12-23.
-Public streaming capability Status on main Shared streaming messages, handler infrastructure and native trace RPC/gateway Implemented in #1547. BydbQL dispatcher and trace streaming Implemented in #1548. bydbctl query --stream, YAML and NDJSON output Implemented for trace in #1549. Native and BydbQL streaming for measure and the stream data model Pending; their BydbQL streaming statements currently return UNIMPLEMENTED. Stream-model timestamp-window deduplication Design only; not activated by the trace implementation. For current usage, see the client guide and bydbctl guide. The public query contract distinguishes the model semantics; the trace benchmark report records measured results and the revised memory gates. Merged on main does not imply a published release.">
-  <meta itemprop="wordCount" content="13478">
+  <meta itemprop="description" content="Streaming API: progressive queries and acknowledged write streams Trace design revision (2026-12-25): Span-level trace streaming replaces the unreleased whole-trace StreamQuery contract with one pipeline from index selection through all-span retrieval to the client. Traces can interleave; explicit per-trace completion and payload fragments handle slow reads and large prompts. Successful gRPC termination completes the query. The test and benchmark plan specifies deterministic stall, fairness, pagination and bounded-memory scenarios. These are proposed changes; the implementation status and historical decisions below are not claims that this replacement has shipped. The new design takes precedence over their trace-specific whole-entry and equal-key-run rules.">
+  <meta itemprop="wordCount" content="13623">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Streaming API： progressive queries and acknowledged write streams">
-  <meta name="twitter:description" content="Streaming API: progressive queries and acknowledged write streams Status: partially implemented on main for 0.13.0. Native trace StreamQuery, BydbQL trace streaming and bydbctl query --stream are merged. Public measure and stream-model StreamQuery remain pending. Decisions recorded in §13 on 2026-10-14 and 2026-10-15; implementation status checked on 2026-12-23.
-Public streaming capability Status on main Shared streaming messages, handler infrastructure and native trace RPC/gateway Implemented in #1547. BydbQL dispatcher and trace streaming Implemented in #1548. bydbctl query --stream, YAML and NDJSON output Implemented for trace in #1549. Native and BydbQL streaming for measure and the stream data model Pending; their BydbQL streaming statements currently return UNIMPLEMENTED. Stream-model timestamp-window deduplication Design only; not activated by the trace implementation. For current usage, see the client guide and bydbctl guide. The public query contract distinguishes the model semantics; the trace benchmark report records measured results and the revised memory gates. Merged on main does not imply a published release.">
+  <meta name="twitter:description" content="Streaming API: progressive queries and acknowledged write streams Trace design revision (2026-12-25): Span-level trace streaming replaces the unreleased whole-trace StreamQuery contract with one pipeline from index selection through all-span retrieval to the client. Traces can interleave; explicit per-trace completion and payload fragments handle slow reads and large prompts. Successful gRPC termination completes the query. The test and benchmark plan specifies deterministic stall, fairness, pagination and bounded-memory scenarios. These are proposed changes; the implementation status and historical decisions below are not claims that this replacement has shipped. The new design takes precedence over their trace-specific whole-entry and equal-key-run rules.">
 
 
 
@@ -51,7 +48,7 @@ Public streaming capability Status on main Shared streaming messages, handler in
 <script src="/js/jquery-3.6.0.min.js"></script>
 
 <link rel="canonical" href="https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.13.0/streaming-api/readme/">
-<meta name="description" content="Streaming API: progressive queries and acknowledged write streams Status: partially implemented on main for 0.13.0. Native trace StreamQuery, BydbQL trace…">
+<meta name="description" content="Streaming API: progressive queries and acknowledged write streams Trace design revision (2026-12-25): Span-level trace streaming replaces the unreleased…">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://skywalking.apache.org/#organization","@type":"Organization","logo":"https://skywalking.apache.org/images/skywalking_400x400.png","name":"Apache SkyWalking","parentOrganization":{"@type":"Organization","name":"The Apache Software Foundation","url":"https://www.apache.org/"},"sameAs":["https://github.com/apache/skywalking","https://twitter.com/asfskywalking","https://projects.apache.org/project.html?skywalking"],"url":"https://skywalking.apache.org/"},{"@type":"TechArticle","headline":"Streaming API： progressive queries and acknowledged write streams","inLanguage":"en","mainEntityOfPage":{"@id":"https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.13.0/streaming-api/readme/","@type":"WebPage"},"publisher":{"@id":"https://skywalking.apache.org/#organization"},"url":"https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.13.0/streaming-api/readme/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://skywalking.apache.org/","name":"Apache SkyWalking","position":1},{"@type":"ListItem","item":"https://skywalking.apache.org/docs/","name":"Documentation","position":2},{"@type":"ListItem","item":"https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.13.0/streaming-api/readme/","name":"Streaming API： progressive queries and acknowledged write streams","position":3}]}]}</script>
 
@@ -2331,7 +2328,7 @@ Public streaming capability Status on main Shared streaming messages, handler in
   })()
 </script>
 
-                  <div class="commit-id">Commit Id: 0f8a770</div>
+                  <div class="commit-id">Commit Id: 6f761de</div>
                 
 
 
@@ -2385,9 +2382,19 @@ Public streaming capability Status on main Shared streaming messages, handler in
               
 <div class="td-content">
 	<h1 id="streaming-api-progressive-queries-and-acknowledged-write-streams">Streaming API: progressive queries and acknowledged write streams</h1>
-<p>Status: <strong>partially implemented on main for 0.13.0</strong>. Native trace StreamQuery,
-BydbQL trace streaming and <code>bydbctl query --stream</code> are merged. Public measure and
-stream-model StreamQuery remain pending. Decisions recorded in §13 on 2026-10-14
+<p><strong>Trace design revision (2026-12-25):</strong>
+<a href="../trace-span-streaming">Span-level trace streaming</a> replaces the unreleased
+whole-trace StreamQuery contract with one pipeline from index selection through
+all-span retrieval to the client. Traces can interleave; explicit per-trace
+completion and payload fragments handle slow reads and large prompts. Successful
+gRPC termination completes the query. The <a href="../trace-span-benchmark">test and benchmark plan</a>
+specifies deterministic stall, fairness, pagination and bounded-memory scenarios.
+These are proposed changes; the implementation status and historical decisions
+below are not claims that this replacement has shipped. The new design takes
+precedence over their trace-specific whole-entry and equal-key-run rules.</p>
+<p>Status: <strong>partially implemented on main for 0.13.0</strong>. Native and BydbQL
+StreamQuery for trace and measure and <code>bydbctl query --stream</code> for trace are merged. Public
+stream-model StreamQuery remains pending. Decisions recorded in §13 on 2026-10-14
 and 2026-10-15; implementation status checked on 2026-12-23.</p>
 <table>
   <thead>
@@ -2410,8 +2417,12 @@ and 2026-10-15; implementation status checked on 2026-12-23.</p>
           <td>Implemented for trace in <a href="https://github.com/apache/skywalking-banyandb/pull/1549">#1549</a>.</td>
       </tr>
       <tr>
-          <td>Native and BydbQL streaming for measure and the stream data model</td>
-          <td>Pending; their BydbQL streaming statements currently return UNIMPLEMENTED.</td>
+          <td>Native and BydbQL streaming for measure</td>
+          <td>Implemented in <a href="https://github.com/apache/skywalking-banyandb/pull/1555">#1555</a> and <a href="https://github.com/apache/skywalking-banyandb/pull/1556">#1556</a>.</td>
+      </tr>
+      <tr>
+          <td>Native and BydbQL streaming for the stream data model</td>
+          <td>Pending; its BydbQL streaming statements currently return UNIMPLEMENTED.</td>
       </tr>
       <tr>
           <td>Stream-model timestamp-window deduplication</td>
@@ -2536,7 +2547,7 @@ range is bounded by the client&rsquo;s deadline, not by a constant.</li>
 <p><strong>Next milestone: the public streaming API.</strong> <code>StreamQuery</code> per model (§5.1, §5.2, §5.5), its
 gateway route, <code>AdmitStreamContext</code> and the footprint invariant for streams (§7.1), the streaming
 bydbctl options (§10), BydbQL streaming (§5.4) and their tests and benchmarks. BydbQL streams a
-model as soon as that model has its <code>StreamQuery</code>: trace is done, stream and measure follow. Decisions 1, 2 and
+model as soon as that model has its <code>StreamQuery</code>: trace and measure are done, stream follows. Decisions 1, 2 and
 4 of §13 apply there. It reuses the 0.12.0 transport unchanged: the public stream is the liaison
 merge of 0.12.0 with chunks forwarded to the client instead of collected.</p>
 <h2 id="2-what-the-report-describes-and-what-applies-here">2. What the report describes and what applies here</h2>
@@ -2963,7 +2974,11 @@ models, so nothing waits for a table result.</p>
           <td>Implemented, on the executor of <code>TraceService.StreamQuery</code></td>
       </tr>
       <tr>
-          <td>Stream, measure</td>
+          <td>Measure</td>
+          <td>Implemented, on the executor of <code>MeasureService.StreamQuery</code></td>
+      </tr>
+      <tr>
+          <td>Stream</td>
           <td><code>UNIMPLEMENTED</code> until the model has its <code>StreamQuery</code></td>
       </tr>
       <tr>
@@ -3401,7 +3416,8 @@ key are charged too, but they are not batches.</p>
 <li>Aggregation state. A non-bucketed group-by, a TOP, or a liaison reduce holds one entry per
 group. That state is charged to the lease as it grows and the query fails with
 <code>RESOURCE_EXHAUSTED</code> when it exceeds the assignment, exactly as today. Time-bucketed aggregation
-streams bucket by bucket and is bounded. A spill or partial-flush for high-cardinality groups is a
+streams bucket by bucket and is bounded, also with a TOP, which then keeps only its best rows
+(<a href="../bucket-top">Top over time buckets</a>). A spill or partial-flush for high-cardinality groups is a
 follow-up outside this design.</li>
 <li>A single row, a whole trace or an equal-key run larger than what is left of the per-query
 assignment fails as today (the two bounds of the invariant above).</li>
@@ -3466,7 +3482,9 @@ participating per-group scan has passed that bucket (a watermark), so a long tim
 at bucket granularity. Open bucket state is charged to the lease. Index-mode measures have no
 ascending-timestamp guarantee,
 keep their bounded non-streaming fallback, and emit their result after the scan.</li>
-<li><strong>Group-by without buckets and TOP.</strong> The data node sends its partial when the scan ends; the
+<li><strong>Time-bucketed group-by with TOP.</strong> Reduced the same way, but the result is emitted at the end.
+See <a href="../bucket-top">Top over time buckets</a>.</li>
+<li><strong>Group-by without buckets, with or without TOP.</strong> The data node sends its partial when the scan ends; the
 liaison reduces, applies TOP and any multi-group schema merge, and emits the finalised result
 split into chunks of the normal size, never as one oversized message. The RPC is the same; only the latency profile matches the unary RPC. The
 COUNT_DISTINCT single-stage check and the lifecycle node-selector resolution are reused from
@@ -4278,6 +4296,18 @@ requires whole-cluster upgrades, so no fallback is built.</li>
 
     </div>
     
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
