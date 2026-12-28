@@ -33,7 +33,7 @@ For the full upstream configuration reference, see the SkyWalking Configuration 
   <meta itemprop="name" content="Configuration">
   <meta itemprop="description" content="Configuration The SkyWalking GraalVM Distro uses a simplified application.yml covering the modules and providers it ships. Every setting written with an SW_* placeholder is configurable via system environment variables at runtime, following the same ${SW_ENV_VAR:default} pattern as upstream SkyWalking; a setting without one (downsampling, for one) is set in application.yml, and the rule-selecting settings are filled from the rules compiled into the image (see below).
 For the full upstream configuration reference, see the SkyWalking Configuration Vocabulary.">
-  <meta itemprop="wordCount" content="2889">
+  <meta itemprop="wordCount" content="2930">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Configuration">
   <meta name="twitter:description" content="Configuration The SkyWalking GraalVM Distro uses a simplified application.yml covering the modules and providers it ships. Every setting written with an SW_* placeholder is configurable via system environment variables at runtime, following the same ${SW_ENV_VAR:default} pattern as upstream SkyWalking; a setting without one (downsampling, for one) is set in application.yml, and the rule-selecting settings are filled from the rules compiled into the image (see below).
@@ -1503,7 +1503,7 @@ For the full upstream configuration reference, see the SkyWalking Configuration 
   })()
 </script>
 
-                  <div class="commit-id">Commit Id: 0a52791</div>
+                  <div class="commit-id">Commit Id: 8e14f7b</div>
                 
 
 
@@ -2465,6 +2465,11 @@ stays inactive.</p>
           <td><code>SW_RECEIVER_ZABBIX_HOST</code></td>
           <td><code>0.0.0.0</code></td>
       </tr>
+      <tr>
+          <td>maxFrameLength</td>
+          <td><code>SW_RECEIVER_ZABBIX_MAX_FRAME_LENGTH</code></td>
+          <td><code>4194304</code> (bytes; a larger Zabbix payload is refused)</td>
+      </tr>
   </tbody>
 </table>
 <hr>
@@ -2620,6 +2625,8 @@ stays inactive.</p>
       </tr>
   </tbody>
 </table>
+<p>The Kafka client is 4.2 (as upstream&rsquo;s), so the fetcher and the Kafka exporters need Kafka brokers 2.1 or newer, and a
+custom client setting Kafka 4 rejects fails the boot.</p>
 <hr>
 <h3 id="cilium-fetcher-disabled-by-default">cilium-fetcher (disabled by default)</h3>
 <p><strong>Selector</strong>: <code>SW_CILIUM_FETCHER</code> (default: disabled)</p>
@@ -4060,6 +4067,20 @@ Horizon UI. No settings.</p>
 
     </div>
     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

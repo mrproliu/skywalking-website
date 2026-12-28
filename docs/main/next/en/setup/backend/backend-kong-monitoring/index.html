@@ -2977,7 +2977,7 @@ Data flow KONG Prometheus plugin collects metrics data from KONG. OpenTelemetry 
 
     <li>
         
-            <a href="/docs/main/nexten/setup/backend/backend-go-app-profiling.md">Go App Profiling</a>
+            <a href="/docs/main/next/en/setup/backend/backend-go-app-profiling">Go App Profiling</a>
         
     </li>
 
@@ -3890,14 +3890,6 @@ Data flow KONG Prometheus plugin collects metrics data from KONG. OpenTelemetry 
 
     
 
-    <li>
-        
-            <a href="/docs/main/next/en/guides/how-to-bump-up-zipkin">Zipkin dependency</a>
-        
-    </li>
-
-    
-
 </ul>
 
         
@@ -4312,7 +4304,7 @@ Data flow KONG Prometheus plugin collects metrics data from KONG. OpenTelemetry 
   })()
 </script>
 
-                  <div class="commit-id">Commit Id: dbc4c52</div>
+                  <div class="commit-id">Commit Id: 6d1c522</div>
                 
 
 
@@ -4416,8 +4408,8 @@ which can be enabled in the <a href="https://pantsel.github.io/konga/">konga</a>
 </span></span></span><span style="display:flex;"><span> --data config.bandwidth_metrics<span style="color:#0550ae">=</span><span style="color:#6639ba">true</span> <span style="color:#0a3069">\
 </span></span></span><span style="display:flex;"><span> --data config.upstream_health_metrics<span style="color:#0550ae">=</span><span style="color:#6639ba">true</span>
 </span></span></code></pre></div></li>
-<li>Set up <a href="https://opentelemetry.io/docs/collector/getting-started/#docker">OpenTelemetry Collector</a>.
-For details on Prometheus Receiver in OpenTelemetry Collector, refer to <a href="https://github.com/apache/skywalking/tree/dbc4c5208a23bf2a49908eaaf194a03f2109de83/test/e2e-v2/cases/kong/otel-collector-config.yaml">here</a>.</li>
+<li>Set up <a href="https://opentelemetry.io/docs/collector/install/docker/">OpenTelemetry Collector</a>.
+For details on Prometheus Receiver in OpenTelemetry Collector, refer to <a href="https://github.com/apache/skywalking/tree/6d1c522ca9b1f03704d68c31d05281bc3eb6335e/test/e2e-v2/cases/kong/otel-collector-config.yaml">here</a>.</li>
 <li>Config SkyWalking <a href="../opentelemetry-receiver">OpenTelemetry receiver</a>.</li>
 </ol>
 <h3 id="kong-monitoring-1">KONG Monitoring</h3>
@@ -4733,6 +4725,20 @@ The KONG dashboard panel configurations ship from the SkyWalking Horizon UI bund
 
     </div>
     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

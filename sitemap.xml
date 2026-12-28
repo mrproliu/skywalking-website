@@ -11075,6 +11075,10 @@
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url><url>
+    <loc>https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.13.0/streaming-api/grpc-fragmentation-research/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url><url>
     <loc>https://skywalking.apache.org/docs/main/latest/en/guides/i18n/</loc>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
@@ -11344,10 +11348,6 @@
     <priority>0.5</priority>
   </url><url>
     <loc>https://skywalking.apache.org/docs/main/latest/en/guides/how-to-bump-up-zipkin/</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://skywalking.apache.org/docs/main/next/en/guides/how-to-bump-up-zipkin/</loc>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url><url>
@@ -12940,6 +12940,18 @@
     <priority>0.5</priority>
   </url><url>
     <loc>https://skywalking.apache.org/docs/skywalking-horizon-ui/v1.1.0/customization/i18n/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url><url>
+    <loc>https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.13.0/streaming-api/benchmarks/stream-2026-12-26/large-after-fix/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url><url>
+    <loc>https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.13.0/streaming-api/benchmarks/stream-2026-12-26/large-before-fix/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url><url>
+    <loc>https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.13.0/streaming-api/benchmarks/stream-2026-12-26/large-window-before-cap/</loc>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url><url>
@@ -18730,6 +18742,10 @@
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url><url>
+    <loc>https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.13.0/streaming-api/shared-fragmentation/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url><url>
     <loc>https://skywalking.apache.org/docs/skywalking-satellite/latest/en/setup/configuration/sharing-plugins/</loc>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
@@ -19652,6 +19668,10 @@
     <priority>0.5</priority>
   </url><url>
     <loc>https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.12.0/stream-measure-block-copy-samples/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url><url>
+    <loc>https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.13.0/streaming-api/stream-benchmark/</loc>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url><url>
@@ -21630,6 +21650,14 @@
     <priority>0.5</priority>
   </url><url>
     <loc>https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.13.0/streaming-api/benchmarks/measure-2026-12-24/report/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url><url>
+    <loc>https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.13.0/streaming-api/benchmarks/stream-2026-12-26/comparison-before-cap/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url><url>
+    <loc>https://skywalking.apache.org/docs/skywalking-banyandb/next/design/0.13.0/streaming-api/benchmarks/stream-2026-12-26/comparison/</loc>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url><url>
