@@ -4304,7 +4304,7 @@ Data flow OpenTelemetry Collector fetches metrics from EKS via AWS Container Ins
   })()
 </script>
 
-                  <div class="commit-id">Commit Id: 6d1c522</div>
+                  <div class="commit-id">Commit Id: 078c030</div>
                 
 
 
@@ -4472,7 +4472,7 @@ You could leverage OTEL Collector processor to add the attribute as follows:</p>
       <tr>
           <td>Network TX Dropped Count (per second)</td>
           <td>count/s</td>
-          <td>eks_cluster_net_rx_dropped</td>
+          <td>eks_cluster_net_tx_dropped</td>
           <td>Service</td>
           <td>Network TX dropped count</td>
           <td><a href="https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/awscontainerinsightreceiver/README.md">AWS Container Insights Receiver</a></td>
@@ -4480,7 +4480,7 @@ You could leverage OTEL Collector processor to add the attribute as follows:</p>
       <tr>
           <td>Network TX Error Count (per second)</td>
           <td>count/s</td>
-          <td>eks_cluster_net_rx_error</td>
+          <td>eks_cluster_net_tx_error</td>
           <td>Service</td>
           <td>Network TX error count</td>
           <td><a href="https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/awscontainerinsightreceiver/README.md">AWS Container Insights Receiver</a></td>
@@ -4520,7 +4520,7 @@ You could leverage OTEL Collector processor to add the attribute as follows:</p>
       <tr>
           <td>Network RX Error Count</td>
           <td>count/s</td>
-          <td>eks_cluster_node_net_rx_bytes</td>
+          <td>eks_cluster_node_net_rx_error</td>
           <td>Instance</td>
           <td>Network RX error count of the node</td>
           <td><a href="https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/awscontainerinsightreceiver/README.md">AWS Container Insights Receiver</a></td>
@@ -4528,7 +4528,7 @@ You could leverage OTEL Collector processor to add the attribute as follows:</p>
       <tr>
           <td>Network TX</td>
           <td>bytes/s</td>
-          <td>eks_cluster_node_net_rx_bytes</td>
+          <td>eks_cluster_node_net_tx_bytes</td>
           <td>Instance</td>
           <td>Network TX bytes of the node</td>
           <td><a href="https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/awscontainerinsightreceiver/README.md">AWS Container Insights Receiver</a></td>
@@ -4536,7 +4536,7 @@ You could leverage OTEL Collector processor to add the attribute as follows:</p>
       <tr>
           <td>Network TX Error Count</td>
           <td>count/s</td>
-          <td>eks_cluster_node_net_rx_bytes</td>
+          <td>eks_cluster_node_net_tx_error</td>
           <td>Instance</td>
           <td>Network TX error count of the node</td>
           <td><a href="https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/awscontainerinsightreceiver/README.md">AWS Container Insights Receiver</a></td>
@@ -4544,7 +4544,7 @@ You could leverage OTEL Collector processor to add the attribute as follows:</p>
       <tr>
           <td>Disk IO Write</td>
           <td>bytes/s</td>
-          <td>eks_cluster_node_net_rx_bytes</td>
+          <td>eks_cluster_node_disk_io_write</td>
           <td>Instance</td>
           <td>The IO write bytes of the node</td>
           <td><a href="https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/awscontainerinsightreceiver/README.md">AWS Container Insights Receiver</a></td>
@@ -4552,7 +4552,7 @@ You could leverage OTEL Collector processor to add the attribute as follows:</p>
       <tr>
           <td>Disk IO Read</td>
           <td>bytes/s</td>
-          <td>eks_cluster_node_net_rx_bytes</td>
+          <td>eks_cluster_node_disk_io_read</td>
           <td>Instance</td>
           <td>The IO read bytes of the node</td>
           <td><a href="https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/awscontainerinsightreceiver/README.md">AWS Container Insights Receiver</a></td>
@@ -4560,7 +4560,7 @@ You could leverage OTEL Collector processor to add the attribute as follows:</p>
       <tr>
           <td>FS Utilization</td>
           <td>percent</td>
-          <td>eks_cluster_node_net_rx_bytes</td>
+          <td>eks_cluster_node_fs_utilization</td>
           <td>Instance</td>
           <td>The filesystem utilization of the node</td>
           <td><a href="https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/awscontainerinsightreceiver/README.md">AWS Container Insights Receiver</a></td>
@@ -4602,7 +4602,7 @@ You could leverage OTEL Collector processor to add the attribute as follows:</p>
           <td>bytes/s</td>
           <td>eks_cluster_node_pod_net_tx_bytes</td>
           <td>Instance</td>
-          <td>Network RX bytes of the pod running on the node</td>
+          <td>Network TX bytes of the pod running on the node</td>
           <td><a href="https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/awscontainerinsightreceiver/README.md">AWS Container Insights Receiver</a></td>
       </tr>
       <tr>
@@ -4610,7 +4610,7 @@ You could leverage OTEL Collector processor to add the attribute as follows:</p>
           <td>count/s</td>
           <td>eks_cluster_node_pod_net_tx_error</td>
           <td>Instance</td>
-          <td>Network RX error count of the pod running on the node</td>
+          <td>Network TX error count of the pod running on the node</td>
           <td><a href="https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/awscontainerinsightreceiver/README.md">AWS Container Insights Receiver</a></td>
       </tr>
       <tr>
@@ -4642,7 +4642,7 @@ You could leverage OTEL Collector processor to add the attribute as follows:</p>
           <td>count/s</td>
           <td>eks_cluster_service_pod_net_rx_error</td>
           <td>Endpoint</td>
-          <td>Network TX error count of the pod that belongs to the service</td>
+          <td>Network RX error count of the pod that belongs to the service</td>
           <td><a href="https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/awscontainerinsightreceiver/README.md">AWS Container Insights Receiver</a></td>
       </tr>
       <tr>
@@ -4656,7 +4656,7 @@ You could leverage OTEL Collector processor to add the attribute as follows:</p>
       <tr>
           <td>Network TX Error Count</td>
           <td>count/s</td>
-          <td>eks_cluster_node_pod_net_tx_error</td>
+          <td>eks_cluster_service_pod_net_tx_error</td>
           <td>Endpoint</td>
           <td>Network TX error count of the pod that belongs to the service</td>
           <td><a href="https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/awscontainerinsightreceiver/README.md">AWS Container Insights Receiver</a></td>
@@ -4849,6 +4849,8 @@ The AWS Cloud EKS dashboard panel configurations ship from the SkyWalking Horizo
 
     </div>
     
+
+
 
 
 

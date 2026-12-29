@@ -6375,6 +6375,10 @@
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url><url>
+    <loc>https://skywalking.apache.org/docs/skywalking-graalvm-distro/next/native-profile/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url><url>
     <loc>https://skywalking.apache.org/docs/skywalking-banyandb/latest/interacting/bydbctl/bydbctl/</loc>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>

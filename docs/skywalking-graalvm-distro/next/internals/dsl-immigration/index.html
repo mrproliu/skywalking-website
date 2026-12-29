@@ -33,7 +33,7 @@ DSL Purpose Compiled Interface Generated Classes OAL Metrics aggregation rules M
   <meta itemprop="name" content="DSL Build-Time Pre-Compilation (OAL/MAL/LAL/TAL/Hierarchy)">
   <meta itemprop="description" content="DSL Build-Time Pre-Compilation (OAL/MAL/LAL/TAL/Hierarchy) Context SkyWalking OAP uses five DSL compilers that generate Java bytecode at startup via Javassist:
 DSL Purpose Compiled Interface Generated Classes OAL Metrics aggregation rules Metrics, Builder, Dispatcher classes ~620 metrics &#43; ~620 builders &#43; ~45 dispatchers MAL Meter expression rules MalExpression ~1250 expression classes LAL Log analysis rules LalExpression 19 expression classes TAL Trace analysis rules: OTLP spans and SkyWalking agent segments (sw-native) TalExpression 14 expression classes Hierarchy Service hierarchy matching BiFunction&lt;Service, Service, Boolean&gt; ~4 rule classes All five share the same pipeline (since upstream PR #13723; TAL since 11.1):">
-  <meta itemprop="wordCount" content="4532">
+  <meta itemprop="wordCount" content="4701">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="DSL Build-Time Pre-Compilation (OAL/MAL/LAL/TAL/Hierarchy)">
   <meta name="twitter:description" content="DSL Build-Time Pre-Compilation (OAL/MAL/LAL/TAL/Hierarchy) Context SkyWalking OAP uses five DSL compilers that generate Java bytecode at startup via Javassist:
@@ -1417,6 +1417,14 @@ DSL Purpose Compiled Interface Generated Classes OAL Metrics aggregation rules M
 
     
 
+    <li>
+        
+            <a href="/docs/skywalking-graalvm-distro/next/native-profile">Building with a Recorded Profile</a>
+        
+    </li>
+
+    
+
 </ul>
 
         
@@ -1503,7 +1511,7 @@ DSL Purpose Compiled Interface Generated Classes OAL Metrics aggregation rules M
   })()
 </script>
 
-                  <div class="commit-id">Commit Id: 8e14f7b</div>
+                  <div class="commit-id">Commit Id: c565c74</div>
                 
 
 
@@ -2050,6 +2058,11 @@ upstream&rsquo;s <code>ZabbixMetrics</code>, as the Zabbix receiver does at boot
           <td>One manifest per annotation an <code>AnnotationListener</code> listens for</td>
       </tr>
       <tr>
+          <td><code>FunctionCategory</code></td>
+          <td><code>META-INF/annotation-scan/FunctionNames.txt</code></td>
+          <td>Names of all OAL and MAL functions (Elasticsearch <code>logicSharding</code>)</td>
+      </tr>
+      <tr>
           <td><code>SourceReceiverImpl</code></td>
           <td><code>META-INF/annotation-scan/SourceDispatcher.txt</code></td>
           <td>Dispatcher/decorator discovery</td>
@@ -2177,7 +2190,7 @@ the <code>annotation-scan/</code> manifests the boot reads (one per <code>Annota
       <tr>
           <td><code>annotation-scan/*.txt</code></td>
           <td>FQCN per line or <code>key=FQCN</code></td>
-          <td>Annotation/interface scan replacements (packaged, read at runtime); <code>MeterFunction.txt</code> (an intermediate of the registry) and <code>StorageBuilders.txt</code>, <code>StreamData.txt</code>, <code>ArmeriaHandlers.txt</code>, <code>HttpBodyTypes.txt</code>, <code>GraphQLResolvers.txt</code>, <code>GraphQLTypes.txt</code>, <code>QueryEntityClasses.txt</code> (intermediates of <code>reflect-config.json</code>) are left out of the jar</td>
+          <td>Annotation/interface scan replacements (packaged, read at runtime); <code>MeterFunction.txt</code> (an intermediate of the registry) and <code>StorageBuilders.txt</code>, <code>StreamData.txt</code>, <code>ArmeriaHandlers.txt</code>, <code>HttpBodyTypes.txt</code>, <code>GraphQLResolvers.txt</code>, <code>GraphQLTypes.txt</code>, <code>QueryEntityClasses.txt</code>, <code>ElasticsearchJson.txt</code>, <code>JacksonCodecs.txt</code>, <code>GsonTypes.txt</code> (intermediates of <code>reflect-config.json</code>) are left out of the jar</td>
       </tr>
       <tr>
           <td><code>rule-source/**</code></td>
@@ -2201,11 +2214,14 @@ the <code>annotation-scan/</code> manifests the boot reads (one per <code>Annota
 <li>TAL <code>PairingFact</code> and <code>SpanMetadata</code>: full access (what a rule&rsquo;s <code>pairing</code> / <code>meta</code> hand to <code>toJson()</code>, which serializes objects through Gson&rsquo;s reflective adapters)</li>
 <li>The protobuf runtime classes Gson walks when <code>toJson()</code> is given a protobuf input (<code>ByteString</code> and its subclasses, <code>AbstractMessage(Lite)</code>, <code>GeneratedMessage</code>, <code>UnknownFieldSet</code>, the primitive and lazy lists, <code>MapField</code>), so <code>toJson(span)</code> returns natively what it returns on the JVM</li>
 <li>Annotation-scanned classes: full method/field access</li>
-<li>Armeria HTTP handlers, the classes their <code>@ExceptionHandler</code>, <code>@Decorator</code>, <code>@RequestConverter</code> and <code>@ResponseConverter</code> name, GraphQL resolvers/types: full access</li>
+<li>Armeria HTTP handlers, the classes their <code>@ExceptionHandler</code>, <code>@Decorator</code>, <code>@RequestConverter</code> and <code>@ResponseConverter</code> name, GraphQL resolvers and types (every class named as a schema type, and every class the resolvers&rsquo; signatures take, return or hold, which the schema may name differently): full access</li>
 <li>The bodies a route&rsquo;s signature names (parameters that are no <code>@Param</code> / <code>@Header</code>, the return type, and the classes their fields hold): full access, a protobuf message its descriptor closure (Armeria converts it through <code>JsonFormat</code>)</li>
 <li>LAL input types (Envoy <code>HTTPAccessLogEntry</code> / <code>TCPAccessLogEntry</code>, each <code>LALSourceTypeProvider</code> input type, <code>LogData</code>) and every message, Builder and enum type reachable through their proto descriptors: full access. Upstream JSON-prints these entries with protobuf&rsquo;s <code>JsonFormat</code> (the <code>EnvoyAccessLog</code> content and the DSL debug captures), whose accessor table finds the generated getters by reflection. <code>LalInputTypeReflectionTest</code> walks the descriptors and fails on any gap.</li>
 <li>The LAL values <code>LalRuntimeHelper</code> reads a property of when the compiler could not type it (<code>parsed.&lt;key&gt;</code> no parser set, read from the input, or <code>value.&lt;name&gt;</code>): it lists the value&rsquo;s public methods, checks the getter against <code>LALCallables</code> and calls it. The precompiler walks them from <code>lal-input-types.txt</code> and from the values LAL gives every rule whatever its input (<code>LogMetadata</code>, <code>LogData</code>, <code>ExecutionContext.Parsed</code>): a protobuf message joins the descriptor closure above; another type gets its public methods, and the walk follows every getter <code>LALCallables</code> allows into the messages, <code>ToJson</code> types and SkyWalking types declaring such getters it returns (so <code>log.traceContext</code> brings <code>LogMetadata.TraceContext</code>). Every class <code>LALCallables</code> lists gets its public methods too, since the list is first built in the image.</li>
 <li><code>LALSourceTypeProvider</code> / <code>LALOutputBuilder</code> / <code>LalInputDebugRenderer</code> implementations (<code>lal-io-classes.txt</code>, from the <code>ServiceLoader</code> scan of the LAL pass): full access; each renderer&rsquo;s input type joins the LAL input types, whichever rules exist.</li>
+<li>The Elasticsearch client&rsquo;s request and response classes (<code>annotation-scan/ElasticsearchJson.txt</code>, every class of its <code>requests</code> and <code>response</code> packages): full access. Its Jackson codecs ignore unknown properties, so a response class missing here would not fail but read as an empty result; <code>JsonReflectionTest</code> walks the codecs&rsquo; types and requires each one.</li>
+<li>The Jackson serializers and deserializers a class names for its own type (<code>annotation-scan/JacksonCodecs.txt</code>): full access. <code>StorageDataComplexObject</code>&rsquo;s writes the histogram, percentile and labeled values into the Elasticsearch documents; without it, the bulk request holding one is lost whole.</li>
+<li>The classes with a Gson <code>@SerializedName</code> field (<code>annotation-scan/GsonTypes.txt</code>): full access. They are the continuous profiling policies and the network profiling settings in the rover&rsquo;s commands; Gson writes one missing here as <code>{}</code>.</li>
 </ul>
 <p>MAL v2 closures (tag/forEach/decorate functions) are compiled into companion classes next to the expression class, so no runtime lambda wiring is needed; the static analysis sees them as ordinary classes.</p>
 <hr>
@@ -2228,6 +2244,11 @@ the <code>annotation-scan/</code> manifests the boot reads (one per <code>Annota
           <td><code>AnnotationScan</code></td>
           <td><code>server-core-for-graalvm</code></td>
           <td>Read annotation manifests instead of Guava scan</td>
+      </tr>
+      <tr>
+          <td><code>FunctionCategory</code></td>
+          <td><code>server-core-for-graalvm</code></td>
+          <td>Read the function names from a manifest instead of Guava scan</td>
       </tr>
       <tr>
           <td><code>SourceReceiverImpl</code></td>
@@ -2467,6 +2488,8 @@ the <code>annotation-scan/</code> manifests the boot reads (one per <code>Annota
 
     </div>
     
+
+
 
 
 

@@ -33,7 +33,7 @@ Architecture Constraints Submodule: skywalking/ is a git submodule of apache/sky
   <meta itemprop="name" content="SkyWalking GraalVM Distro - Distribution Policy">
   <meta itemprop="description" content="SkyWalking GraalVM Distro - Distribution Policy Goal Build and package Apache SkyWalking OAP server as a GraalVM native image on JDK 25.
 Architecture Constraints Submodule: skywalking/ is a git submodule of apache/skywalking.git. All SkyWalking source changes go through upstream PRs. Minimize upstream changes. This repo: Maven &#43; Makefile to orchestrate building on top of the submodule. Pre-compilation, GraalVM config, native-image wiring, and the boot entry point live here. JDK 25: Already compiles and runs. Not an issue. Module Selection The image ships these modules and providers, and only these: they are the module SPI entries on its classpath. At boot, application.yml decides which of them run and picks each one’s provider, as upstream does.">
-  <meta itemprop="wordCount" content="3612">
+  <meta itemprop="wordCount" content="3648">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="SkyWalking GraalVM Distro - Distribution Policy">
   <meta name="twitter:description" content="SkyWalking GraalVM Distro - Distribution Policy Goal Build and package Apache SkyWalking OAP server as a GraalVM native image on JDK 25.
@@ -1417,6 +1417,14 @@ Architecture Constraints Submodule: skywalking/ is a git submodule of apache/sky
 
     
 
+    <li>
+        
+            <a href="/docs/skywalking-graalvm-distro/next/native-profile">Building with a Recorded Profile</a>
+        
+    </li>
+
+    
+
 </ul>
 
         
@@ -1503,7 +1511,7 @@ Architecture Constraints Submodule: skywalking/ is a git submodule of apache/sky
   })()
 </script>
 
-                  <div class="commit-id">Commit Id: 8e14f7b</div>
+                  <div class="commit-id">Commit Id: c565c74</div>
                 
 
 
@@ -1599,7 +1607,7 @@ Architecture Constraints Submodule: skywalking/ is a git submodule of apache/sky
       <tr>
           <td><strong>Storage</strong></td>
           <td>StorageModule</td>
-          <td>BanyanDB</td>
+          <td>BanyanDB, Elasticsearch (also serves OpenSearch)</td>
       </tr>
       <tr>
           <td><strong>Cluster</strong></td>
@@ -1739,10 +1747,11 @@ the first load, after its define (<code>oal/disable.oal</code> at boot, so its d
 <hr>
 <h2 id="classpath-scanning-guava-classpath">Classpath Scanning (Guava ClassPath)</h2>
 <h3 id="what-happens">What Happens</h3>
-<p><code>ClassPath.from()</code> used in <code>SourceReceiverImpl.scan()</code>, <code>AnnotationScan</code>, <code>MeterSystem</code>, <code>DefaultMetricsFunctionRegistry</code>, <code>FilterMatchers</code>, <code>MetricsHolder</code>.</p>
+<p><code>ClassPath.from()</code> used in <code>SourceReceiverImpl.scan()</code>, <code>AnnotationScan</code>, <code>FunctionCategory</code>, <code>MeterSystem</code>, <code>DefaultMetricsFunctionRegistry</code>, <code>FilterMatchers</code>, <code>MetricsHolder</code>.</p>
 <h3 id="what-was-solved">What Was Solved</h3>
 <ul>
 <li><code>AnnotationScan</code> and <code>SourceReceiverImpl</code> replaced with same-FQCN classes that read from build-time manifests under <code>META-INF/annotation-scan/</code>: one per annotation an upstream <code>AnnotationListener</code> listens for (the precompiler asks each listener: today <code>ScopeDeclaration</code>, <code>Stream</code>, <code>Disable</code>, <code>MultipleDisable</code>), plus <code>SourceDispatcher</code> and <code>ISourceDecorator</code>. A missing manifest, or a class one lists that does not load, fails the boot, as upstream&rsquo;s scan fails on a class it cannot load.</li>
+<li><code>FunctionCategory</code> replaced with a same-FQCN class whose <code>allUniqueFunctionNames()</code>, which the Elasticsearch storage asks with <code>logicSharding</code> before it installs its tables, reads the names upstream&rsquo;s scan returned at build time (<code>FunctionNames.txt</code>).</li>
 <li><code>DefaultMetricsFunctionRegistry</code>, <code>FilterMatchers</code>, <code>MetricsHolder</code> — these only run inside the OAL engine at build time, not at runtime. Automatically solved.</li>
 <li><code>MeterSystem</code> replaced with a same-FQCN class that takes the meter function classes (18) and the pre-generated meter classes from the rule registry. Solved as part of MAL immigration.</li>
 </ul>
@@ -1790,7 +1799,7 @@ the first load, after its define (<code>oal/disable.oal</code> at boot, so its d
   <tbody>
       <tr>
           <td><code>server-core-for-graalvm</code></td>
-          <td><code>OALEngineLoaderService</code>, <code>AnnotationScan</code>, <code>SourceReceiverImpl</code>, <code>MeterSystem</code>, <code>HierarchyDefinitionService</code>, <code>LayerExtensionLoader</code></td>
+          <td><code>OALEngineLoaderService</code>, <code>AnnotationScan</code>, <code>FunctionCategory</code>, <code>SourceReceiverImpl</code>, <code>MeterSystem</code>, <code>HierarchyDefinitionService</code>, <code>LayerExtensionLoader</code></td>
           <td>OAL / meter classes, hierarchy and layer extensions from the rule registry, annotation scans from manifests, instead of Javassist/ClassPath/YAML</td>
       </tr>
       <tr>
@@ -2103,7 +2112,7 @@ filesystem YAML.</p>
 <h3 id="build-system">Build System</h3>
 <ul>
 <li>Maven + Makefile orchestrates building on top of the skywalking submodule</li>
-<li>Oracle GraalVM 25.5 in CI (<code>.github/workflows/ci.yml</code>), the same release the Makefile looks for locally</li>
+<li>Oracle GraalVM 25.6 in CI (<code>.github/workflows/ci.yml</code>), the same release the Makefile looks for locally</li>
 <li>JVM-mode starter <code>GraalVMOAPServerStartUp</code>, booting through upstream&rsquo;s <code>ModuleManager</code> like the native image</li>
 <li>Simplified config file for selected modules (<code>application.yml</code>)</li>
 </ul>
@@ -2356,6 +2365,8 @@ filesystem YAML.</p>
 
     </div>
     
+
+
 
 
 

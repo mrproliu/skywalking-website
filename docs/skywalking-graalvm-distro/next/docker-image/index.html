@@ -37,7 +37,7 @@ linux/amd64 linux/arm64 Docker automatically selects the correct architecture fo
 Image Repository ghcr.io/apache/skywalking-graalvm-distro GitHub Packages page: https://github.com/apache/skywalking-graalvm-distro/pkgs/container/skywalking-graalvm-distro
 Tags Tag Description latest Most recent build from the main branch &lt;short-sha&gt; Pinned to a specific commit (first 7 characters of the commit SHA) Supported Architectures Each tag is a multi-architecture manifest supporting:
 linux/amd64 linux/arm64 Docker automatically selects the correct architecture for your platform.">
-  <meta itemprop="wordCount" content="323">
+  <meta itemprop="wordCount" content="373">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Pre-Built Docker Images">
   <meta name="twitter:description" content="Pre-Built Docker Images Pre-built multi-architecture Docker images are published to GitHub Container Registry (GHCR) on every push to the main branch via CI.
@@ -1423,6 +1423,14 @@ linux/amd64 linux/arm64 Docker automatically selects the correct architecture fo
 
     
 
+    <li>
+        
+            <a href="/docs/skywalking-graalvm-distro/next/native-profile">Building with a Recorded Profile</a>
+        
+    </li>
+
+    
+
 </ul>
 
         
@@ -1509,7 +1517,7 @@ linux/amd64 linux/arm64 Docker automatically selects the correct architecture fo
   })()
 </script>
 
-                  <div class="commit-id">Commit Id: 8e14f7b</div>
+                  <div class="commit-id">Commit Id: c565c74</div>
                 
 
 
@@ -1635,6 +1643,15 @@ with the pre-built one:</p>
 </span></span></span><span style="display:flex;"><span>  -e <span style="color:#953800">SW_CLUSTER</span><span style="color:#0550ae">=</span>standalone <span style="color:#0a3069">\
 </span></span></span><span style="display:flex;"><span>  -e <span style="color:#953800">SW_CONFIGURATION</span><span style="color:#0550ae">=</span>none <span style="color:#0a3069">\
 </span></span></span><span style="display:flex;"><span>  ghcr.io/apache/skywalking-graalvm-distro:latest
+</span></span></code></pre></div><p>With Elasticsearch or OpenSearch as the storage:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run -d <span style="color:#0a3069">\
+</span></span></span><span style="display:flex;"><span>  -p 12800:12800 <span style="color:#0a3069">\
+</span></span></span><span style="display:flex;"><span>  -p 11800:11800 <span style="color:#0a3069">\
+</span></span></span><span style="display:flex;"><span>  -e <span style="color:#953800">SW_STORAGE</span><span style="color:#0550ae">=</span>elasticsearch <span style="color:#0a3069">\
+</span></span></span><span style="display:flex;"><span>  -e <span style="color:#953800">SW_STORAGE_ES_CLUSTER_NODES</span><span style="color:#0550ae">=</span>&lt;elasticsearch-host&gt;:9200 <span style="color:#0a3069">\
+</span></span></span><span style="display:flex;"><span>  -e <span style="color:#953800">SW_CLUSTER</span><span style="color:#0550ae">=</span>standalone <span style="color:#0a3069">\
+</span></span></span><span style="display:flex;"><span>  -e <span style="color:#953800">SW_CONFIGURATION</span><span style="color:#0550ae">=</span>none <span style="color:#0a3069">\
+</span></span></span><span style="display:flex;"><span>  ghcr.io/apache/skywalking-graalvm-distro:latest
 </span></span></code></pre></div><h2 id="environment-variables">Environment Variables</h2>
 <p>All settings from <a href="../configuration">Configuration</a> are configurable via environment variables.
 Common ones for Docker deployment:</p>
@@ -1648,9 +1665,19 @@ Common ones for Docker deployment:</p>
   </thead>
   <tbody>
       <tr>
+          <td><code>SW_STORAGE</code></td>
+          <td>Storage provider (<code>banyandb</code>, or <code>elasticsearch</code> for Elasticsearch / OpenSearch)</td>
+          <td><code>banyandb</code></td>
+      </tr>
+      <tr>
           <td><code>SW_STORAGE_BANYANDB_TARGETS</code></td>
           <td>BanyanDB server address</td>
           <td><code>127.0.0.1:17912</code></td>
+      </tr>
+      <tr>
+          <td><code>SW_STORAGE_ES_CLUSTER_NODES</code></td>
+          <td>Elasticsearch / OpenSearch addresses, separated by commas</td>
+          <td><code>localhost:9200</code></td>
       </tr>
       <tr>
           <td><code>SW_CLUSTER</code></td>
@@ -1883,6 +1910,8 @@ Common ones for Docker deployment:</p>
 
     </div>
     
+
+
 
 
 

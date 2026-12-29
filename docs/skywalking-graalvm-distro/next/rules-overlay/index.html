@@ -31,7 +31,7 @@
 
   <meta itemprop="name" content="Compiling Your Own Rules">
   <meta itemprop="description" content="Compiling Your Own Rules A native image cannot generate classes at runtime, so this distro compiles every rule (OAL, MAL, LAL, TAL and the hierarchy matching rules) when it is built, and the image takes no rule file from its deployment at boot. To run your own rules, keep them in your own repository, reference this repository from it (a git submodule or a checkout pinned to a commit), and build the image with your rule files compiled in. The result is a self-contained native image, or JVM distribution, carrying your rules: nothing about the rules is deployed or configured next to it.">
-  <meta itemprop="wordCount" content="2169">
+  <meta itemprop="wordCount" content="2193">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Compiling Your Own Rules">
   <meta name="twitter:description" content="Compiling Your Own Rules A native image cannot generate classes at runtime, so this distro compiles every rule (OAL, MAL, LAL, TAL and the hierarchy matching rules) when it is built, and the image takes no rule file from its deployment at boot. To run your own rules, keep them in your own repository, reference this repository from it (a git submodule or a checkout pinned to a commit), and build the image with your rule files compiled in. The result is a self-contained native image, or JVM distribution, carrying your rules: nothing about the rules is deployed or configured next to it.">
@@ -1414,6 +1414,14 @@
 
     
 
+    <li>
+        
+            <a href="/docs/skywalking-graalvm-distro/next/native-profile">Building with a Recorded Profile</a>
+        
+    </li>
+
+    
+
 </ul>
 
         
@@ -1500,7 +1508,7 @@
   })()
 </script>
 
-                  <div class="commit-id">Commit Id: 8e14f7b</div>
+                  <div class="commit-id">Commit Id: c565c74</div>
                 
 
 
@@ -1835,6 +1843,8 @@ every overlay LAL rule has its class, and holds the read-only rule catalog to up
 into its container. A build installs its compiled rules into the Maven repository it uses, so builds running at the
 same time with different overlays each need their own.</li>
 <li>Each build restages the rules from scratch: a build without <code>RULES_OVERLAY</code> leaves nothing of an earlier overlay.</li>
+<li>The image can be optimized with a recorded profile, the published one or your own, which knows your rules:
+<a href="../native-profile#in-a-project-of-your-own">Building with a Recorded Profile</a>.</li>
 <li>To track a new release of this repository, move the submodule and rebuild. A manifest entry that no longer matches
 the bundled files fails the build and names the entry.</li>
 <li>This repository&rsquo;s CI does the same with <code>test/e2e/cases/rules-overlay/rules/</code>, copied out of the checkout: a MAL, a
@@ -2011,6 +2021,8 @@ the image runs the classes compiled from these files and never reads the folder.
 
     </div>
     
+
+
 
 
 

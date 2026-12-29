@@ -4304,7 +4304,7 @@ Data flow AWS CloudWatch collect metrics for S3, refer to S3 monitoring with Clo
   })()
 </script>
 
-                  <div class="commit-id">Commit Id: 6d1c522</div>
+                  <div class="commit-id">Commit Id: 078c030</div>
                 
 
 
@@ -4455,7 +4455,7 @@ Data flow AWS CloudWatch collect metrics for S3, refer to S3 monitoring with Clo
       <tr>
           <td>First Byte Average Latency</td>
           <td>bytes</td>
-          <td>aws_s3_request_latency</td>
+          <td>aws_s3_first_latency_bytes</td>
           <td>Service</td>
           <td>The average of per-request time from the complete request being received by an Amazon S3 bucket to when the response starts to be returned</td>
           <td><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudwatch-monitoring.html">S3 monitoring with CloudWatch</a></td>
@@ -4463,7 +4463,7 @@ Data flow AWS CloudWatch collect metrics for S3, refer to S3 monitoring with Clo
       <tr>
           <td>All Requests</td>
           <td>bytes</td>
-          <td>aws_s3_delete_requests</td>
+          <td>aws_s3_all_requests</td>
           <td>Service</td>
           <td>The number of HTTP All requests made for objects in an Amazon S3 bucket</td>
           <td><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudwatch-monitoring.html">S3 monitoring with CloudWatch</a></td>
@@ -4471,7 +4471,7 @@ Data flow AWS CloudWatch collect metrics for S3, refer to S3 monitoring with Clo
       <tr>
           <td>Get Requests</td>
           <td>bytes</td>
-          <td>aws_s3_delete_requests</td>
+          <td>aws_s3_get_requests</td>
           <td>Service</td>
           <td>The number of HTTP Get requests made for objects in an Amazon S3 bucket</td>
           <td><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudwatch-monitoring.html">S3 monitoring with CloudWatch</a></td>
@@ -4479,7 +4479,7 @@ Data flow AWS CloudWatch collect metrics for S3, refer to S3 monitoring with Clo
       <tr>
           <td>Put Requests</td>
           <td>bytes</td>
-          <td>aws_s3_delete_requests</td>
+          <td>aws_s3_put_requests</td>
           <td>Service</td>
           <td>The number of HTTP PUT requests made for objects in an Amazon S3 bucket</td>
           <td><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudwatch-monitoring.html">S3 monitoring with CloudWatch</a></td>
@@ -4653,6 +4653,8 @@ The AWS Cloud EKS dashboard panel configurations ship from the SkyWalking Horizo
 
     </div>
     
+
+
 
 
 
