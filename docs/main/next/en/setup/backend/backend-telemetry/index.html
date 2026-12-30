@@ -1901,6 +1901,14 @@ telemetry: selector: ${SW_TELEMETRY:prometheus} none: prometheus: host: ${SW_TEL
 
     
 
+    <li>
+        
+            <a href="/docs/main/next/en/setup/backend/backend-envoy-gateway-monitoring">Envoy Gateway Monitoring</a>
+        
+    </li>
+
+    
+
 </ul>
 
         
@@ -3910,7 +3918,7 @@ telemetry: selector: ${SW_TELEMETRY:prometheus} none: prometheus: host: ${SW_TEL
 
     <li>
         
-            <a href="/docs/main/next/en/guides/claude-code-skills">Claude Code Skills</a>
+            <a href="/docs/main/next/en/guides/claude-code-skills">AI Agent Skills</a>
         
     </li>
 
@@ -4307,7 +4315,7 @@ telemetry: selector: ${SW_TELEMETRY:prometheus} none: prometheus: host: ${SW_TEL
   })()
 </script>
 
-                  <div class="commit-id">Commit Id: 078c030</div>
+                  <div class="commit-id">Commit Id: f0abed2</div>
                 
 
 
@@ -4414,7 +4422,7 @@ eventually showing up UI or GraphQL API.</p>
 </span></span></span></code></pre></div><ol start="2">
 <li>Set up OpenTelemetry to scrape the metrics from OAP telemetry.</li>
 </ol>
-<p>Refer to <a href="https://github.com/apache/skywalking/tree/078c03026f14279a76bbdfb70f62131f30a009b9/test/e2e-v2/cases/so11y/otel-collector-config.yaml">the E2E test case</a> as an example.</p>
+<p>Refer to <a href="https://github.com/apache/skywalking/tree/f0abed2c8545e6952872b04ccdd1dfedfba1ee01/test/e2e-v2/cases/so11y/otel-collector-config.yaml">the E2E test case</a> as an example.</p>
 <p>For Kubernetes deployments, read the following section, otherwise you should be able to
 adjust the configurations below to fit your scenarios.</p>
 <h3 id="service-discovery-on-kubernetes">Service discovery on Kubernetes</h3>
@@ -4657,6 +4665,10 @@ Check <a href="../grafana-cluster.json">SkyWalking OAP Cluster Monitor Dashboard
 
     </div>
     
+
+
+
+
 
 
 

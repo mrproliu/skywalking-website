@@ -24,17 +24,20 @@
 <title>Building with a Recorded Profile | Apache SkyWalking</title><meta property="og:url" content="https://skywalking.apache.org/docs/skywalking-graalvm-distro/next/native-profile/">
   <meta property="og:site_name" content="Apache SkyWalking">
   <meta property="og:title" content="Building with a Recorded Profile">
-  <meta property="og:description" content="Building with a Recorded Profile GraalVM compiles a native image better when it knows which code runs hot and which way its branches go. An instrumented image records that while it runs, into a profile (.iprof), and native-image --pgo optimizes with it (profile-guided optimization, PGO). This repository has what it takes to record such a profile of the OAP server, to see what it covers, and to share it. A project that builds its own image from this repository can use the published profile, record its own, or both: see In a Project of Your Own.">
+  <meta property="og:description" content="Building with a Recorded Profile Build every image that serves real data with a recorded profile. The published images are built with one. For an image of your own, the published profile is one command away:
+make fetch-profile make native-image PGO_PROFILE=test/profile/target/fetched/oap.iprof An instrumented image records the profile (.iprof) while it runs: which code runs hot, and which way its branches go. native-image --pgo optimizes with it (profile-guided optimization, PGO). This repository has what it takes to record such a profile of the OAP server, to see what it covers, and to share it. A project that builds its own image from this repository can use the published profile, record its own, or both: see In a Project of Your Own.">
   <meta property="og:locale" content="en">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
 
   <meta itemprop="name" content="Building with a Recorded Profile">
-  <meta itemprop="description" content="Building with a Recorded Profile GraalVM compiles a native image better when it knows which code runs hot and which way its branches go. An instrumented image records that while it runs, into a profile (.iprof), and native-image --pgo optimizes with it (profile-guided optimization, PGO). This repository has what it takes to record such a profile of the OAP server, to see what it covers, and to share it. A project that builds its own image from this repository can use the published profile, record its own, or both: see In a Project of Your Own.">
-  <meta itemprop="wordCount" content="4046">
+  <meta itemprop="description" content="Building with a Recorded Profile Build every image that serves real data with a recorded profile. The published images are built with one. For an image of your own, the published profile is one command away:
+make fetch-profile make native-image PGO_PROFILE=test/profile/target/fetched/oap.iprof An instrumented image records the profile (.iprof) while it runs: which code runs hot, and which way its branches go. native-image --pgo optimizes with it (profile-guided optimization, PGO). This repository has what it takes to record such a profile of the OAP server, to see what it covers, and to share it. A project that builds its own image from this repository can use the published profile, record its own, or both: see In a Project of Your Own.">
+  <meta itemprop="wordCount" content="4550">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Building with a Recorded Profile">
-  <meta name="twitter:description" content="Building with a Recorded Profile GraalVM compiles a native image better when it knows which code runs hot and which way its branches go. An instrumented image records that while it runs, into a profile (.iprof), and native-image --pgo optimizes with it (profile-guided optimization, PGO). This repository has what it takes to record such a profile of the OAP server, to see what it covers, and to share it. A project that builds its own image from this repository can use the published profile, record its own, or both: see In a Project of Your Own.">
+  <meta name="twitter:description" content="Building with a Recorded Profile Build every image that serves real data with a recorded profile. The published images are built with one. For an image of your own, the published profile is one command away:
+make fetch-profile make native-image PGO_PROFILE=test/profile/target/fetched/oap.iprof An instrumented image records the profile (.iprof) while it runs: which code runs hot, and which way its branches go. native-image --pgo optimizes with it (profile-guided optimization, PGO). This repository has what it takes to record such a profile of the OAP server, to see what it covers, and to share it. A project that builds its own image from this repository can use the published profile, record its own, or both: see In a Project of Your Own.">
 
 
 
@@ -48,7 +51,7 @@
 <script src="/js/jquery-3.6.0.min.js"></script>
 
 <link rel="canonical" href="https://skywalking.apache.org/docs/skywalking-graalvm-distro/next/native-profile/">
-<meta name="description" content="Building with a Recorded Profile GraalVM compiles a native image better when it knows which code runs hot and which way its branches go. An instrumented image…">
+<meta name="description" content="Building with a Recorded Profile Build every image that serves real data with a recorded profile. The published images are built with one. For an image of your…">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://skywalking.apache.org/#organization","@type":"Organization","logo":"https://skywalking.apache.org/images/skywalking_400x400.png","name":"Apache SkyWalking","parentOrganization":{"@type":"Organization","name":"The Apache Software Foundation","url":"https://www.apache.org/"},"sameAs":["https://github.com/apache/skywalking","https://twitter.com/asfskywalking","https://projects.apache.org/project.html?skywalking"],"url":"https://skywalking.apache.org/"},{"@type":"TechArticle","headline":"Building with a Recorded Profile","inLanguage":"en","mainEntityOfPage":{"@id":"https://skywalking.apache.org/docs/skywalking-graalvm-distro/next/native-profile/","@type":"WebPage"},"publisher":{"@id":"https://skywalking.apache.org/#organization"},"url":"https://skywalking.apache.org/docs/skywalking-graalvm-distro/next/native-profile/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://skywalking.apache.org/","name":"Apache SkyWalking","position":1},{"@type":"ListItem","item":"https://skywalking.apache.org/docs/","name":"Documentation","position":2},{"@type":"ListItem","item":"https://skywalking.apache.org/docs/skywalking-graalvm-distro/next/native-profile/","name":"Building with a Recorded Profile","position":3}]}]}</script>
 
@@ -1508,7 +1511,7 @@
   })()
 </script>
 
-                  <div class="commit-id">Commit Id: c565c74</div>
+                  <div class="commit-id">Commit Id: 603aa1c</div>
                 
 
 
@@ -1576,13 +1579,92 @@
               
 <div class="td-content">
 	<h1 id="building-with-a-recorded-profile">Building with a Recorded Profile</h1>
-<p>GraalVM compiles a native image better when it knows which code runs hot and which way its branches go. An
-instrumented image records that while it runs, into a profile (<code>.iprof</code>), and <code>native-image --pgo</code> optimizes with it
-(profile-guided optimization, PGO). This repository has what it takes to record such a profile of the OAP server, to
-see what it covers, and to share it. A project that builds its own image from this repository can use the published
-profile, record its own, or both: see <a href="#in-a-project-of-your-own">In a Project of Your Own</a>.</p>
+<p><strong>Build every image that serves real data with a recorded profile.</strong> The published images are built with one. For an image of
+your own, the published profile is one command away:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>make fetch-profile
+</span></span><span style="display:flex;"><span>make native-image <span style="color:#953800">PGO_PROFILE</span><span style="color:#0550ae">=</span>test/profile/target/fetched/oap.iprof
+</span></span></code></pre></div><p>An instrumented image records the profile (<code>.iprof</code>) while it runs: which code runs hot, and which way its branches go.
+<code>native-image --pgo</code> optimizes with it (profile-guided optimization, PGO). This repository has what it takes to record
+such a profile of the OAP server, to see what it covers, and to share it. A project that builds its own image from this
+repository can use the published profile, record its own, or both: see
+<a href="#in-a-project-of-your-own">In a Project of Your Own</a>.</p>
+<h2 id="always-build-with-a-profile">Always Build with a Profile</h2>
+<p>A JVM optimizes while it runs: its JIT compiler counts what the server does, and compiles the hot code for what it saw. A
+native image is compiled once, before it has run at all, and stays that way. Without a profile the compiler has to guess
+which of the methods run all the time and which once at boot, which way a condition goes, and which of the classes behind an
+interface is called.</p>
+<p>In an OAP these guesses are expensive. All its data goes through a small part of the code: the parsers of the protocols, the
+classes generated from the rules, the aggregation, the bulk writers. Much of that is reached through interfaces that
+hundreds of generated classes implement, so the compiler can neither tell the hot part from the rest nor inline across it.
+The profile tells it both. The same source under the same load:</p>
+<table>
+  <thead>
+      <tr>
+          <th></th>
+          <th>Without a profile</th>
+          <th>With the profile</th>
+          <th></th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>CPU</td>
+          <td>4.45 cores</td>
+          <td>3.50 cores</td>
+          <td>21% less</td>
+      </tr>
+      <tr>
+          <td>Memory of the process</td>
+          <td>5.0 GB</td>
+          <td>4.5 GB</td>
+          <td>10% less</td>
+      </tr>
+      <tr>
+          <td>Writing a round of metrics to the storage</td>
+          <td>8.5 s</td>
+          <td>6.5 s</td>
+          <td>24% less</td>
+      </tr>
+      <tr>
+          <td>Size of the binary</td>
+          <td>369 MB</td>
+          <td>265 MB</td>
+          <td>28% less</td>
+      </tr>
+  </tbody>
+</table>
+<p>(Access logs of a mesh with 2,000 services, 10,000 a second, stored in BanyanDB, which is one of the loads the profile was
+recorded with; G1, <code>-Xmx20g</code> with about 15% of it in use, amd64; one run of four minutes each.)</p>
+<p>It costs a download of 10 MB, and the build takes no longer. The published profile is enough as long as it knows your hot
+code. Rules and modules of your own, a module that is off by default, or very different traffic can need a recording:
+<a href="#in-a-project-of-your-own">In a Project of Your Own</a> shows how to find out.</p>
+<p>Build without one only to see whether a change compiles, boots and answers. <code>make native-image</code> then says <code>native profile: none</code>, and so does the label of the Docker image. Neither deploy such an image nor measure with it: it is slower than the same
+code has to be. Profiles need <strong>Oracle GraalVM</strong>. GraalVM Community, which <code>make native-image-macos</code> runs, has no PGO, so its
+image is one to try a change with.</p>
+<h2 id="building-with-the-published-profile">Building with the Published Profile</h2>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>make fetch-profile                                                        <span style="color:#57606a"># the latest one</span>
+</span></span><span style="display:flex;"><span>make native-image <span style="color:#953800">PGO_PROFILE</span><span style="color:#0550ae">=</span>test/profile/target/fetched/oap.iprof
+</span></span><span style="display:flex;"><span>make docker-native
+</span></span></code></pre></div><p>Profiles are published at <code>ghcr.io/apache/skywalking-graalvm-distro/compiling-policy</code>, one OCI artifact per recording.
+What it holds is GraalVM&rsquo;s profile (PGO); the name keeps it apart from SkyWalking&rsquo;s own profiling features.</p>
+<p>It is tagged with the UTC time it was recorded at (<code>20261229T013000Z</code>) and with <code>latest</code>, which moves to the newest.
+Builds take <code>latest</code>, so the same source can compile to another binary after a new recording. Each build therefore says
+what it took: <code>make fetch-profile</code> prints the timestamp <code>latest</code> stood for and the artifact&rsquo;s digest, <code>make native-image</code> prints it again and writes it to <code>oap-graalvm-native/target/native-profile.txt</code>, and <code>make docker-native</code>
+labels the image with it (<code>none</code> for a build without a profile):</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker image inspect -f <span style="color:#0a3069">&#39;{{index .Config.Labels &#34;org.apache.skywalking.compiling-policy&#34;}}&#39;</span> skywalking-oap-native
+</span></span><span style="display:flex;"><span><span style="color:#57606a"># ghcr.io/apache/skywalking-graalvm-distro/compiling-policy:20261229T013000Z@sha256:...</span>
+</span></span></code></pre></div><p>To repeat that build, fetch the profile by its timestamp: <code>make fetch-profile PROFILE_TAG=20261229T013000Z</code>.</p>
+<p><code>PGO_PROFILE</code> takes several profiles, separated by commas, and the record and the label name every one of them; one
+that was not fetched from a registry is named <code>local@sha256:&lt;digest of the file&gt;</code>.</p>
+<p>A profile of an older commit always gives a correct image: code it does not know is compiled as cold. The artifact&rsquo;s
+annotations tell what it was recorded from (the commits of this repository and of the submodule, and the GraalVM
+version); <code>make fetch-profile</code> prints them. With another GraalVM version, the format of the profile decides: another
+major version of it fails the build (<code>incompatible with the profile version</code>), another minor one is accepted.</p>
+<p>An image built with a profile is compiled at <code>-O3</code>, which by default drops top frames, or gives a wrong line, in the
+stack trace of an exception the JVM itself throws, such as a <code>NullPointerException</code>. The build keeps these stack traces
+exact, for 3% of the binary&rsquo;s size.</p>
 <h2 id="what-a-recording-must-cover">What a Recording Must Cover</h2>
-<p>The compiler spends its effort on the code the profile knows and little or none on the rest, so an OAP is only as good as
+<p>The compiler spends its effort on the code the profile knows and little or none on the rest, so an image is only as good as
 its profile on the paths that see all its data. These are the five, the zone of the <a href="#the-coverage-gate">coverage report</a>
 that judges each, and what of a project&rsquo;s own code belongs to it:</p>
 <table>
@@ -1623,31 +1705,6 @@ that judges each, and what of a project&rsquo;s own code belongs to it:</p>
 </table>
 <p>What is on one of them needs a case. What is off them, such as the setup, dashboard templates or an administrator&rsquo;s calls,
 may stay out with a reason.</p>
-<h2 id="without-a-profile">Without a Profile</h2>
-<p>A profile is optional: <code>make native-image</code> builds without one. It needs <strong>Oracle GraalVM</strong>. GraalVM Community, which
-<code>make native-image-macos</code> runs, has no PGO.</p>
-<h2 id="building-with-a-published-profile">Building with a Published Profile</h2>
-<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>make fetch-profile                                                        <span style="color:#57606a"># the latest one</span>
-</span></span><span style="display:flex;"><span>make native-image <span style="color:#953800">PGO_PROFILE</span><span style="color:#0550ae">=</span>test/profile/target/fetched/oap.iprof
-</span></span><span style="display:flex;"><span>make docker-native
-</span></span></code></pre></div><p>Profiles are published at <code>ghcr.io/apache/skywalking-graalvm-distro/compiling-policy</code>, one OCI artifact per recording.
-What it holds is GraalVM&rsquo;s profile (PGO); the name keeps it apart from SkyWalking&rsquo;s own profiling features.</p>
-<p>It is tagged with the UTC time it was recorded at (<code>20261229T013000Z</code>) and with <code>latest</code>, which moves to the newest.
-Builds take <code>latest</code>, so the same source can compile to another binary after a new recording. Each build therefore says
-what it took: <code>make fetch-profile</code> prints the timestamp <code>latest</code> stood for and the artifact&rsquo;s digest, <code>make native-image</code> prints it again and writes it to <code>oap-graalvm-native/target/native-profile.txt</code>, and <code>make docker-native</code>
-labels the image with it (<code>none</code> for a build without a profile):</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker image inspect -f <span style="color:#0a3069">&#39;{{index .Config.Labels &#34;org.apache.skywalking.compiling-policy&#34;}}&#39;</span> skywalking-oap-native
-</span></span><span style="display:flex;"><span><span style="color:#57606a"># ghcr.io/apache/skywalking-graalvm-distro/compiling-policy:20261229T013000Z@sha256:...</span>
-</span></span></code></pre></div><p>To repeat that build, fetch the profile by its timestamp: <code>make fetch-profile PROFILE_TAG=20261229T013000Z</code>.</p>
-<p><code>PGO_PROFILE</code> takes several profiles, separated by commas, and the record and the label name every one of them; one
-that was not fetched from a registry is named <code>local@sha256:&lt;digest of the file&gt;</code>.</p>
-<p>A profile of an older commit always gives a correct image: code it does not know is compiled as cold. The artifact&rsquo;s
-annotations tell what it was recorded from (the commits of this repository and of the submodule, and the GraalVM
-version); <code>make fetch-profile</code> prints them. With another GraalVM version, the format of the profile decides: another
-major version of it fails the build (<code>incompatible with the profile version</code>), another minor one is accepted.</p>
-<p>An image built with a profile is compiled at <code>-O3</code>, which by default drops top frames, or gives a wrong line, in the
-stack trace of an exception the JVM itself throws, such as a <code>NullPointerException</code>. The build keeps these stack traces
-exact, for 3% of the binary&rsquo;s size.</p>
 <h2 id="recording-a-profile">Recording a Profile</h2>
 <p>The order matters, as what the traffic forgets is a slow path in the image:</p>
 <ol>
@@ -1657,8 +1714,9 @@ exact, for 3% of the binary&rsquo;s size.</p>
 <li>only then build an optimized image, or publish the profile</li>
 </ol>
 <p><strong>Record with the garbage collector the image ships with.</strong> The collector is compiled into the image, so the profile of an
-image with another one knows nothing of its code, the write barriers and allocation paths that every method runs. An
-argument such as <code>--gc</code> has to be the same for <code>make native-image-instrumented</code> and <code>make native-image</code>.</p>
+image with another one knows nothing of its code, the write barriers and allocation paths that every method runs.
+<code>make native-image-instrumented</code> and <code>make native-image</code> both take G1; where you set <code>G1_REGION_SIZE=</code>, for the Serial
+collector, set it for both. One profile serves the <code>-large-heap</code> image too.</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>make native-image-instrumented     <span style="color:#57606a"># an image that counts what it runs; never one to ship</span>
 </span></span><span style="display:flex;"><span>make docker-native-instrumented    <span style="color:#57606a"># skywalking-oap-native:instrumented</span>
 </span></span><span style="display:flex;"><span>make record-profile                <span style="color:#57606a"># about 50 minutes</span>
@@ -1847,6 +1905,9 @@ code is not judged: much of it only handles errors, or runs once at boot. The ga
 nor listed with a reason in <code>test/profile/known-gaps.txt</code>, and on an entry there whose names are covered by now. Where two
 classes of a zone share a short name, each is named <code>&lt;name&gt; of &lt;class&gt;</code>. The classes judged are the ones of the last build
 here; <code>LIBS=&lt;directory&gt;</code> names the jars of another one, which have to be all the jars of an image.</p>
+<p>A generated class is known by its name, made of the rule&rsquo;s file, line and metric. A rule whose expression changed in place,
+in a rules overlay or after an upstream sync, keeps its name and passes the gate with the profile of the old expression. Record
+again when such a rule is hot.</p>
 <p><code>make test-profile</code> tests the gate, the reader below, and the checks of a profile before it is published, on small made-up
 jars.</p>
 <h3 id="reading-the-profile">Reading the Profile</h3>
@@ -1985,7 +2046,7 @@ not have is missing: name the jar that has it too.</p>
 <ul>
 <li><strong>It misses little that is hot for you</strong>: build with the published profile.</li>
 <li><strong>It misses your own rules, receivers, queries or storage</strong>: what it names is the list of cases to write. Record those,
-and build with both profiles.</li>
+and build with both profiles. Add the bundled rules you changed: the gate knows them by name only.</li>
 <li><strong>Your image is another one</strong>, built with another GraalVM version or for a very different mix of traffic: record a
 profile of its own and build with that alone.</li>
 </ul>
@@ -2091,6 +2152,9 @@ profile: pushing the same one again is fine, another one under it is refused. So
 changes, or without the commit it was recorded from, unless <code>ALLOW_DIRTY=1</code> says that you want it.
 <code>registry.sh check &lt;directory&gt;</code> tells beforehand. <code>PROFILE_SOURCE=&lt;repository URL&gt;</code> links the package to its
 repository on GHCR. <code>localhost:&lt;port&gt;</code> is spoken to over plain HTTP, to try it out.</p>
+<p>On GHCR, a package that a login creates is private, also in a public repository, and only its admin can make it public, on the
+website. One that a workflow creates with its <code>GITHUB_TOKEN</code> has the visibility of the repository: let a workflow push the first
+profile, and push the later ones from your machine.</p>
 <h3 id="the-skill">The Skill</h3>
 <p><code>.claude/skills/compiling-policy-build</code> is the procedure for an AI agent: it decides between the three ways above, reads the
 code of the hot paths, yours too, against the profile, and writes the cases that are missing. Link it into your project, so
@@ -2138,9 +2202,9 @@ that it follows the submodule:</p>
   <ul>
     <li><a href="#building-with-a-recorded-profile">Building with a Recorded Profile</a>
       <ul>
+        <li><a href="#always-build-with-a-profile">Always Build with a Profile</a></li>
+        <li><a href="#building-with-the-published-profile">Building with the Published Profile</a></li>
         <li><a href="#what-a-recording-must-cover">What a Recording Must Cover</a></li>
-        <li><a href="#without-a-profile">Without a Profile</a></li>
-        <li><a href="#building-with-a-published-profile">Building with a Published Profile</a></li>
         <li><a href="#recording-a-profile">Recording a Profile</a>
           <ul>
             <li><a href="#the-scenarios">The Scenarios</a></li>
@@ -2271,6 +2335,10 @@ that it follows the submodule:</p>
 
     </div>
     
+
+
+
+
 
 
 
