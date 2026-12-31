@@ -107,7 +107,7 @@ StreamResultSemantics
 banyandb/measure/v1/query.proto
 DataPoint DataPoint.Field DataPointChunk InternalDataPoint InternalQueryRequest InternalQueryResponse QueryRequest QueryRequest.Aggregation QueryRequest.FieldProjection QueryRequest.GroupBy QueryRequest.GroupBy.TimeBucket QueryRequest.GroupModRevisionsEntry QueryRequest.Top QueryResponse QueryResponse.GroupStatusesEntry StreamQueryRequest StreamQueryResponse banyandb/measure/v1/topn.proto
 InternalTopNPartial InternalTopNRequest InternalTopNResponse InternalTopNShard TopNList TopNList.Item TopNRequest TopNResponse banyandb/common/v1/common.proto">
-  <meta itemprop="wordCount" content="20810">
+  <meta itemprop="wordCount" content="20843">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Protocol Documentation">
   <meta name="twitter:description" content="Protocol Documentation Table of Contents banyandb/common/v1/trace.proto
@@ -2442,7 +2442,7 @@ InternalTopNPartial InternalTopNRequest InternalTopNResponse InternalTopNShard T
   })()
 </script>
 
-                  <div class="commit-id">Commit Id: df00c85</div>
+                  <div class="commit-id">Commit Id: 26e2d3d</div>
                 
 
 
@@ -9805,7 +9805,7 @@ last = false is a heartbeat: the node is still scanning and has nothing to send.
           <td>encoding_method</td>
           <td><a href="#banyandb-database-v1-encodingmethod">EncodingMethod</a></td>
           <td></td>
-          <td>encoding_method indicates how to encode data during writing</td>
+          <td><strong>Deprecated.</strong> Deprecated: ignored by the storage engine, which selects encoding automatically. Retained for compatibility with existing schemas; new schemas should omit this field.</td>
       </tr>
       <tr>
           <td>compression_method</td>
@@ -10371,6 +10371,8 @@ while the group of a Trace corresponds to a physical directory.</p>
 </table>
 <p><a name="banyandb-database-v1-EncodingMethod"></a></p>
 <h3 id="encodingmethod">EncodingMethod</h3>
+<p>Deprecated: encoding is selected automatically by the storage engine.
+Retained to read existing schemas; callers should omit FieldSpec.encoding_method.</p>
 <table>
   <thead>
       <tr>

@@ -35,7 +35,7 @@ alerting rules. They define how metrics alerting should be triggered and what co
   <meta itemprop="description" content="Alerting Alerting mechanism measures system performance according to the metrics of services/instances/endpoints from different layers. Alerting kernel is an in-memory, time-window based queue.
 The alerting core is driven by a collection of rules defined in config/alarm-settings.yml. There are three parts to alerting rule definitions.
 alerting rules. They define how metrics alerting should be triggered and what conditions should be considered. hooks. The list of hooks, which should be called after an alerting is triggered. Entity name Defines the relation between scope and entity name.">
-  <meta itemprop="wordCount" content="4129">
+  <meta itemprop="wordCount" content="4410">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Alerting">
   <meta name="twitter:description" content="Alerting Alerting mechanism measures system performance according to the metrics of services/instances/endpoints from different layers. Alerting kernel is an in-memory, time-window based queue.
@@ -4315,7 +4315,7 @@ alerting rules. They define how metrics alerting should be triggered and what co
   })()
 </script>
 
-                  <div class="commit-id">Commit Id: f0abed2</div>
+                  <div class="commit-id">Commit Id: ac31397</div>
                 
 
 
@@ -4997,6 +4997,55 @@ for rejected credentials, and the messages of that URL are not sent.</p>
 <code>meter_oap_instance_alarm_http_delivery_count</code>, <code>meter_oap_instance_alarm_http_delivery_status_count</code> and
 <code>meter_oap_instance_alarm_http_delivery_latency_percentile</code>, and the OAP
 <a href="../backend-telemetry#grafana-visualization">Grafana dashboards</a> chart the raw series.</p>
+<h2 id="metrics-with-an-implausible-time">Metrics with an implausible time</h2>
+<p>The alarm rules evaluate a metric at the time it carries, which usually comes from the clock of the monitored service.
+Metrics whose time doesn&rsquo;t fit are ignored by the rules:</p>
+<ul>
+<li><strong>Too new</strong>: compared by minute, the metric is two or more minutes ahead of the clock of the OAP server. One minute
+ahead is accepted. So a service whose clock is always two or more minutes ahead gets no alarms.</li>
+<li><strong>Too old</strong>: the metric is before the time window of the rule.</li>
+</ul>
+<p>This only affects alarms. The metrics are still stored and can be queried, unless they are older than the
+<a href="../ttl">TTL</a>.</p>
+<p>When the OAP <a href="../backend-telemetry">telemetry</a> selector is <code>prometheus</code>, these counters show the metrics with such a time:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Metric</th>
+          <th>Labels</th>
+          <th>Meaning</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>alarm_metrics_too_new_total</code></td>
+          <td></td>
+          <td>One increment per metric that is too new. All rules ignore it</td>
+      </tr>
+      <tr>
+          <td><code>alarm_metrics_too_old_total</code></td>
+          <td></td>
+          <td>One increment per metric and rule that ignores it as too old</td>
+      </tr>
+      <tr>
+          <td><code>metrics_persistent_too_new_total</code></td>
+          <td></td>
+          <td>One increment per metric that is too new when it reaches the minute persistence worker, whether an alarm rule matches it or not. It is still stored</td>
+      </tr>
+      <tr>
+          <td><code>metrics_persistent_expired_total</code></td>
+          <td><code>dimensionality</code></td>
+          <td>One increment per metric that is not stored, because it is older than the TTL</td>
+      </tr>
+  </tbody>
+</table>
+<p>These counters count metrics after the initial aggregation of the OAP server, not the telemetry samples it receives. One
+metric can stand for many samples of an entity in a minute.</p>
+<p>If one of the too new counters increases, synchronize the clocks of the monitored services and the OAP servers, for
+example through NTP. The debug log of <code>NotifyHandler</code> names the metrics and the entities the alarm rules ignore.</p>
+<p>The <a href="../dashboards-so11y">OAP self observability dashboard</a> has these metrics as
+<code>meter_oap_instance_alarm_metrics_too_new_count</code>, <code>meter_oap_instance_alarm_metrics_too_old_count</code>,
+<code>meter_oap_instance_metrics_persistent_too_new_count</code> and <code>meter_oap_instance_metrics_persistent_expired_count</code>.</p>
 <h2 id="update-the-settings-dynamically">Update the settings dynamically</h2>
 <p>Since 6.5.0, the alerting settings can be updated dynamically at runtime by <a href="../dynamic-config">Dynamic Configuration</a>,
 which will override the settings in <code>alarm-settings.yml</code>.</p>
@@ -5159,6 +5208,7 @@ the sliding window will be destroyed and re-created, causing the Alarm of this s
             <li><a href="#alarm-delivery-so11y-metrics">Alarm delivery so11y metrics</a></li>
           </ul>
         </li>
+        <li><a href="#metrics-with-an-implausible-time">Metrics with an implausible time</a></li>
         <li><a href="#update-the-settings-dynamically">Update the settings dynamically</a>
           <ul>
             <li><a href="#keys-with-data-types-of-alerting-rule-configuration-file">Keys with data types of alerting rule configuration file</a></li>
