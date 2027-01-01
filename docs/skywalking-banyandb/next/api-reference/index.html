@@ -107,7 +107,7 @@ StreamResultSemantics
 banyandb/measure/v1/query.proto
 DataPoint DataPoint.Field DataPointChunk InternalDataPoint InternalQueryRequest InternalQueryResponse QueryRequest QueryRequest.Aggregation QueryRequest.FieldProjection QueryRequest.GroupBy QueryRequest.GroupBy.TimeBucket QueryRequest.GroupModRevisionsEntry QueryRequest.Top QueryResponse QueryResponse.GroupStatusesEntry StreamQueryRequest StreamQueryResponse banyandb/measure/v1/topn.proto
 InternalTopNPartial InternalTopNRequest InternalTopNResponse InternalTopNShard TopNList TopNList.Item TopNRequest TopNResponse banyandb/common/v1/common.proto">
-  <meta itemprop="wordCount" content="20843">
+  <meta itemprop="wordCount" content="20925">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Protocol Documentation">
   <meta name="twitter:description" content="Protocol Documentation Table of Contents banyandb/common/v1/trace.proto
@@ -1647,6 +1647,14 @@ InternalTopNPartial InternalTopNRequest InternalTopNResponse InternalTopNShard T
 
     <li>
         
+            <a href="/docs/skywalking-banyandb/next/interacting/bydbctl/schema/diff">Schema Compatibility</a>
+        
+    </li>
+
+    
+
+    <li>
+        
             <a href="/docs/skywalking-banyandb/next/interacting/bydbctl/schema/group">Group</a>
         
     </li>
@@ -2442,7 +2450,7 @@ InternalTopNPartial InternalTopNRequest InternalTopNResponse InternalTopNShard T
   })()
 </script>
 
-                  <div class="commit-id">Commit Id: 26e2d3d</div>
+                  <div class="commit-id">Commit Id: bad9c16</div>
                 
 
 
@@ -9991,7 +9999,7 @@ to control how to generate time series indices.</p>
           <td>sharding_key</td>
           <td><a href="#banyandb-database-v1-shardingkey">ShardingKey</a></td>
           <td></td>
-          <td>sharding_key determines the distribution of TopN-related data.</td>
+          <td>sharding_key lists the tags which decide the shard of a data point. The entity decides it if sharding_key is not set. The shard also decides which liaison ranks the data point for a TopNAggregation. A TopNAggregation is cheaper if its group_by_tag_names contain all of these tags.</td>
       </tr>
       <tr>
           <td>created_at</td>
@@ -10225,7 +10233,7 @@ to control how to generate time series indices.</p>
           <td>group_by_tag_names</td>
           <td><a href="#string">string</a></td>
           <td>repeated</td>
-          <td>group_by_tag_names groups data points into statistical counters</td>
+          <td>group_by_tag_names groups data points into statistical counters. If it contains all the tags of the source measure's sharding_key, or of its entity if sharding_key is not set, one liaison ranks a whole group. Otherwise, several liaisons can rank parts of it, and compaction joins their results, which takes more CPU.</td>
       </tr>
       <tr>
           <td>criteria</td>
@@ -20929,7 +20937,7 @@ liaison refuses to start.</p>
     </p>
     <div class="">
 
-        <small class="text-color">&copy; 2017 - 2026 The Apache Software Foundation All Rights Reserved</small>
+        <small class="text-color">&copy; 2017 - 2027 The Apache Software Foundation All Rights Reserved</small>
         
 	
     </div>
@@ -20942,6 +20950,22 @@ liaison refuses to start.</p>
 
     </div>
     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
