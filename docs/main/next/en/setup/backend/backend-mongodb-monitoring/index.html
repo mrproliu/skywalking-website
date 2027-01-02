@@ -33,7 +33,7 @@ Data flow The mongodb-exporter collects metrics data from MongoDB. The exporter 
   <meta itemprop="name" content="MongoDB monitoring">
   <meta itemprop="description" content="MongoDB monitoring SkyWalking leverages mongodb-exporter for collecting metrics data from MongoDB. It leverages OpenTelemetry Collector to transfer the metrics to OpenTelemetry receiver and into the Meter System.
 Data flow The mongodb-exporter collects metrics data from MongoDB. The exporter works side by side with the MongoDB node. OpenTelemetry Collector fetches metrics from mongodb-exporter via Prometheus Receiver and pushes metrics to SkyWalking OAP Server via OpenTelemetry gRPC exporter. The SkyWalking OAP Server parses the expression with MAL to filter/calculate/aggregate and store the results. Setup Setup mongodb-exporter. Set up OpenTelemetry Collector. The example for OpenTelemetry Collector configuration, refer to here. Config SkyWalking OpenTelemetry receiver. MongoDB Monitoring MongoDB monitoring provides multidimensional metrics monitoring of MongoDB clusters as Layer: MONGODB Service in the OAP. In each cluster, the nodes are represented as Instance.">
-  <meta itemprop="wordCount" content="610">
+  <meta itemprop="wordCount" content="639">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="MongoDB monitoring">
   <meta name="twitter:description" content="MongoDB monitoring SkyWalking leverages mongodb-exporter for collecting metrics data from MongoDB. It leverages OpenTelemetry Collector to transfer the metrics to OpenTelemetry receiver and into the Meter System.
@@ -4312,7 +4312,7 @@ Data flow The mongodb-exporter collects metrics data from MongoDB. The exporter 
   })()
 </script>
 
-                  <div class="commit-id">Commit Id: e9215a2</div>
+                  <div class="commit-id">Commit Id: ddf5e62</div>
                 
 
 
@@ -4405,7 +4405,7 @@ filter/calculate/aggregate and store the results.</li>
 <ol>
 <li>Setup <a href="https://github.com/percona/mongodb_exporter">mongodb-exporter</a>.</li>
 <li>Set up <a href="https://opentelemetry.io/docs/collector/install/docker/">OpenTelemetry Collector</a>. The example for OpenTelemetry Collector configuration, refer
-to <a href="https://github.com/apache/skywalking/tree/e9215a25ea42cf885e6abe647bd263a10e98aa88/test/e2e-v2/cases/mongodb/otel-collector-config.yaml">here</a>.</li>
+to <a href="https://github.com/apache/skywalking/tree/ddf5e62ff5532dad0b77caee6d77ced7bd7a4d0f/test/e2e-v2/cases/mongodb/otel-collector-config.yaml">here</a>.</li>
 <li>Config SkyWalking <a href="../opentelemetry-receiver">OpenTelemetry receiver</a>.</li>
 </ol>
 <h2 id="mongodb-monitoring-1">MongoDB Monitoring</h2>
@@ -4671,14 +4671,14 @@ to <a href="https://github.com/apache/skywalking/tree/e9215a25ea42cf885e6abe647b
           <td>Repl Buffer Count</td>
           <td></td>
           <td>meter_mongodb_node_repl_buffer_count</td>
-          <td>The current number of operations in the oplog buffer</td>
+          <td>The current number of operations in the oplog buffer. Since MongoDB 8.0, the sum of the write buffer and the apply buffer</td>
           <td>mongodb-exporter</td>
       </tr>
       <tr>
           <td>Repl Buffer Size (MB)</td>
           <td>MB</td>
           <td>meter_mongodb_node_repl_buffer_size<br/>meter_mongodb_node_repl_buffer_size_max</td>
-          <td>The maximum size of the oplog buffer</td>
+          <td>The current and the maximum size of the oplog buffer. Since MongoDB 8.0, the sums of the write buffer and the apply buffer</td>
           <td>mongodb-exporter</td>
       </tr>
       <tr>

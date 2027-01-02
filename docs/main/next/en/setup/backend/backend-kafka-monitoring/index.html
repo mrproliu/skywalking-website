@@ -33,7 +33,7 @@ Data flow The prometheus_JMX_Exporter collect metrics data from Kafka. Note: Run
   <meta itemprop="name" content="Kafka monitoring">
   <meta itemprop="description" content="Kafka monitoring SkyWalking leverages Prometheus JMX Exporter to collect metrics data from the Kafka and leverages OpenTelemetry Collector to transfer the metrics to OpenTelemetry receiver and into the Meter System. Kafka entity as a Service in OAP and on the Layer: KAFKA.
 Data flow The prometheus_JMX_Exporter collect metrics data from Kafka. Note: Running the exporter as a Java agent. OpenTelemetry Collector fetches metrics from prometheus_JMX_Exporter via Prometheus Receiver and pushes metrics to SkyWalking OAP Server via OpenTelemetry gRPC exporter. The SkyWalking OAP Server parses the expression with MAL to filter/calculate/aggregate and store the results. Setup Setup prometheus_JMX_Exporter. This is an example for JMX Exporter configuration kafka-2_0_0.yml. That config exports Kafka *TimeMs histograms as Count plus percentile gauges with a quantile label (it does not export *_sum). The broker latency panels below (request_queue_time_ms, remote_time_ms, response_queue_time_ms, response_send_time_ms) read the quantile=&#34;0.50&#34; series from that export. Set up OpenTelemetry Collector. The example for OpenTelemetry Collector configuration, refer to here. Config SkyWalking OpenTelemetry receiver. Kafka Monitoring Kafka monitoring provides multidimensional metrics monitoring of Kafka cluster as Layer: KAFKA Service in the OAP. In each cluster, the kafka brokers are represented as Instance.">
-  <meta itemprop="wordCount" content="822">
+  <meta itemprop="wordCount" content="842">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Kafka monitoring">
   <meta name="twitter:description" content="Kafka monitoring SkyWalking leverages Prometheus JMX Exporter to collect metrics data from the Kafka and leverages OpenTelemetry Collector to transfer the metrics to OpenTelemetry receiver and into the Meter System. Kafka entity as a Service in OAP and on the Layer: KAFKA.
@@ -4312,7 +4312,7 @@ Data flow The prometheus_JMX_Exporter collect metrics data from Kafka. Note: Run
   })()
 </script>
 
-                  <div class="commit-id">Commit Id: e9215a2</div>
+                  <div class="commit-id">Commit Id: ddf5e62</div>
                 
 
 
@@ -4405,7 +4405,7 @@ filter/calculate/aggregate and store the results.</li>
 <li>Setup <a href="https://github.com/prometheus/jmx_exporter">prometheus_JMX_Exporter</a>. This is an example for JMX Exporter configuration <a href="https://raw.githubusercontent.com/prometheus/jmx_exporter/91622ad478015364444e5d63475d1673c09e6268/examples/kafka-2_0_0.yml">kafka-2_0_0.yml</a>. That config exports Kafka <code>*TimeMs</code> histograms as Count plus percentile gauges with a <code>quantile</code> label (it does not export <code>*_sum</code>). The broker latency panels below (<code>request_queue_time_ms</code>, <code>remote_time_ms</code>, <code>response_queue_time_ms</code>, <code>response_send_time_ms</code>) read the <code>quantile=&quot;0.50&quot;</code> series from that export.</li>
 <li>Set up <a href="https://opentelemetry.io/docs/collector/install/kubernetes/">OpenTelemetry Collector</a>. The example
 for OpenTelemetry Collector configuration, refer
-to <a href="https://github.com/apache/skywalking/tree/e9215a25ea42cf885e6abe647bd263a10e98aa88/test/e2e-v2/cases/kafka/kafka-monitoring/otel-collector-config.yaml">here</a>.</li>
+to <a href="https://github.com/apache/skywalking/tree/ddf5e62ff5532dad0b77caee6d77ced7bd7a4d0f/test/e2e-v2/cases/kafka/kafka-monitoring/otel-collector-config.yaml">here</a>.</li>
 <li>Config SkyWalking <a href="../opentelemetry-receiver">OpenTelemetry receiver</a>.</li>
 </ol>
 <h2 id="kafka-monitoring-1">Kafka Monitoring</h2>
@@ -4455,7 +4455,7 @@ the OAP. In each cluster, the kafka brokers are represented as <code>Instance</c
       <tr>
           <td>Leader Election Rate</td>
           <td>meter_kafka_leader_election_rate</td>
-          <td>The rate of leader elections per minute. High rate could be a sign of instability.</td>
+          <td>The rate of leader elections per minute. High rate could be a sign of instability. It has no data in KRaft mode, the only mode since Kafka 4.0, because Kafka has no such metric there.</td>
           <td>Prometheus JMX Exporter</td>
       </tr>
       <tr>

@@ -35,7 +35,7 @@ Details Of Supported Protocol The following doc describes the details of the sup
   <meta itemprop="description" content="PromQL Service PromQL(Prometheus Query Language) Service exposes Prometheus Querying HTTP APIs including the bundled PromQL expression system. Third-party systems or visualization platforms that already support PromQL (such as Grafana), could obtain metrics through PromQL Service.
 As SkyWalking and Prometheus have fundamental differences in metrics classification, format, storage, etc. The PromQL Service supported will be a subset of the complete PromQL.
 Details Of Supported Protocol The following doc describes the details of the supported protocol and compared it to the PromQL official documentation. If not mentioned, it will not be supported by default.">
-  <meta itemprop="wordCount" content="1872">
+  <meta itemprop="wordCount" content="1908">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="PromQL Service">
   <meta name="twitter:description" content="PromQL Service PromQL(Prometheus Query Language) Service exposes Prometheus Querying HTTP APIs including the bundled PromQL expression system. Third-party systems or visualization platforms that already support PromQL (such as Grafana), could obtain metrics through PromQL Service.
@@ -4315,7 +4315,7 @@ Details Of Supported Protocol The following doc describes the details of the sup
   })()
 </script>
 
-                  <div class="commit-id">Commit Id: e9215a2</div>
+                  <div class="commit-id">Commit Id: ddf5e62</div>
                 
 
 
@@ -4514,6 +4514,8 @@ If not mentioned, it will not be supported by default.</p>
 <p>For example:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>service_cpm{service=&#39;$service&#39;, layer=&#39;$layer&#39;} + service_cpm{service=&#39;$service&#39;, layer=&#39;$layer&#39;}
 </span></span></code></pre></div><p><strong>Note: The operations between vectors require the same metric and labels, and don&rsquo;t support <a href="https://prometheus.io/docs/prometheus/latest/querying/operators/#vector-matching">Vector matching</a>.</strong></p>
+<p>When one side has no data, the result is empty. When both sides have data but a different number of series, the query fails
+with <code>bad_data</code>. Both also apply to the <a href="#comparison-binary-operators">comparison</a> between two instant vectors.</p>
 <h4 id="comparison-binary-operators">Comparison binary operators</h4>
 <p><a href="https://prometheus.io/docs/prometheus/latest/querying/operators/#comparison-binary-operators">Prometheus Docs Reference</a></p>
 <table>
@@ -5159,9 +5161,9 @@ we could calculate the total number of seen HTTP requests per service and group 
       </tr>
   </tbody>
 </table>
-<p>All Scopes could be found <a href="https://github.com/apache/skywalking/tree/e9215a25ea42cf885e6abe647bd263a10e98aa88/oap-server/server-core/src/main/java/org/apache/skywalking/oap/server/core/query/enumeration/Scope.java">here</a>.</p>
+<p>All Scopes could be found <a href="https://github.com/apache/skywalking/tree/ddf5e62ff5532dad0b77caee6d77ced7bd7a4d0f/oap-server/server-core/src/main/java/org/apache/skywalking/oap/server/core/query/enumeration/Scope.java">here</a>.</p>
 <h3 id="general-labels">General labels</h3>
-<p>Each metric contains general labels: <a href="https://github.com/apache/skywalking/tree/e9215a25ea42cf885e6abe647bd263a10e98aa88/oap-server/server-core/src/main/java/org/apache/skywalking/oap/server/core/analysis/Layer.java">layer</a>.
+<p>Each metric contains general labels: <a href="https://github.com/apache/skywalking/tree/ddf5e62ff5532dad0b77caee6d77ced7bd7a4d0f/oap-server/server-core/src/main/java/org/apache/skywalking/oap/server/core/analysis/Layer.java">layer</a>.
 Different metrics will have different labels depending on their Scope and metric value type.</p>
 <table>
   <thead>
